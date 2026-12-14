@@ -1,0 +1,33 @@
+﻿{
+	"Identifier": "ZLNE",
+	"Dependencies": [ "" ],
+	"UK English": {
+		"About": {
+			"Name": "ZLine",
+			"Author": "NeoX-Studios-NXS (DrEzeanDev)",
+			"Comment": "Navigates through lines of a txt file. Supports get & set operations.",
+			"Copyright": "Copyright \u00A9 2026 by DrEzeanDev",
+			"Help": "",
+			"URL": ""
+		},
+		"ActionMenu": [
+			[ 0, "Open file" ]
+		],
+		"ConditionMenu": [
+		],
+		"ExpressionMenu": [
+		],
+		"Actions": [
+			{
+				"Title": "Open file %0",
+				"Parameters": [
+					[ "Text", "File path" ]
+				]
+			}
+		],
+		"Conditions": [
+		],
+		"Expressions": [
+		]
+	}
+}
