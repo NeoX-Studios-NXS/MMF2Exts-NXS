@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 #include "DarkEdif.hpp"
 
 class Extension final
@@ -22,7 +22,7 @@ public:
 	static const int Version = 1;
 
 	// Warning: OEFLAGS/OEPREFS cannot be freely modified when you have used them in MFAs.
-	static constexpr OEFLAGS OEFLAGS = OEFLAGS::VALUES;
+	static constexpr OEFLAGS OEFLAGS = OEFLAGS::VALUES | OEFLAGS::RUN_BEFORE_FADE_IN;
 	static constexpr OEPREFS OEPREFS = OEPREFS::NONE;
 	// If OEFLAGS::WINDOW_PROC (otherwise you can delete)
 	// static constexpr int WindowProcPriority = 100;
@@ -70,20 +70,17 @@ public:
 
 	// Actions
 
-	std::vector<std::tstring> lines;
-	bool fileOpen = false;
-	void OpenFile(const TCHAR* path);
-	// void ActionExample(int ExampleParameter);
-	// void SecondActionExample();
+	void ActionExample(int ExampleParameter);
+	void SecondActionExample();
 
 	// Conditions
 
-	// bool AreTwoNumbersEqual(int FirstNumber, int SecondNumber);
+	bool AreTwoNumbersEqual(int FirstNumber, int SecondNumber);
 
 	// Expressions
 
-	// int Add(int FirstNumber, int SecondNumber);
-	// const TCHAR * HelloWorld();
+	int Add(int FirstNumber, int SecondNumber);
+	const TCHAR * HelloWorld();
 
 	// Runs every tick of Fusion's runtime, can be toggled off and back on
 	REFLAG Handle();

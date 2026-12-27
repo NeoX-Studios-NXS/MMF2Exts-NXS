@@ -19,7 +19,7 @@
     </ProjectConfiguration>
   </ItemGroup>
   <PropertyGroup Label="Globals">
-    <ProjectGuid>{36e99f07-4809-454d-a1d8-1efeb1dec36e}</ProjectGuid>
+    <ProjectGuid>{71998c28-8a6e-4242-8e4c-c8d5f2e0e184}</ProjectGuid>
     <Keyword>iOS</Keyword>
     <DefaultLanguage>en-GB</DefaultLanguage>
     <MinimumVisualStudioVersion>14.0</MinimumVisualStudioVersion>
@@ -29,13 +29,13 @@
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
-  <Import Project="$(ProjectDir)\..\Lib\FusionSDK.props" />
+  <Import Project="$(ProjectDir)\Lib\FusionSDK.props" />
   <ImportGroup Label="ExtensionSettings" />
   <ImportGroup Label="Shared">
     <Import Project="ZLine.Shared.vcxitems" Label="Shared" />
   </ImportGroup>
   <ItemGroup>
-	<ClInclude Include="..\Inc\Mac\MMFMacMasterHeader.hpp" />
+	<ClInclude Include="Inc\Mac\MMFMacMasterHeader.hpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Condition="exists('$(SolutionDir)Temp\$(ExtName)\Mac\CRun$(TargetNameUnderscores).hpp')" Include="$(SolutionDir)Temp\$(ExtName)\Mac\CRun$(TargetNameUnderscores).hpp" />
@@ -50,7 +50,7 @@
   <ImportGroup Label="PropertySheets" />
   <PropertyGroup Label="UserMacros" />
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
-  <Import Project="$(ProjectDir)\..\Lib\FusionSDK_AfterMSPropSheets.props" Condition="$(Platform)=='x64' AND '$(IsSecondRun)'!='1'" />
+  <Import Project="$(ProjectDir)\Lib\FusionSDK_AfterMSPropSheets.props" Condition="$(Platform)=='x64' AND '$(IsSecondRun)'!='1'" />
   <ImportGroup Label="ExtensionTargets" />
   <PropertyGroup>
     <TargetOSAndVersion>Mac</TargetOSAndVersion>

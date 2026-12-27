@@ -15,7 +15,7 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="..\Inc\Mac\MMFMacMasterHeader.hpp">
+    <ClInclude Include="Inc\Mac\MMFMacMasterHeader.hpp">
       <Filter>Global to all extensions</Filter>
     </ClInclude>
     <ClInclude Include="$(ProjectDir)\DarkExt.PostMinify.json">

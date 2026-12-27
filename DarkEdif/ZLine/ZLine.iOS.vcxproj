@@ -35,7 +35,7 @@
     </ProjectConfiguration>
   </ItemGroup>
   <PropertyGroup Label="Globals">
-    <ProjectGuid>{71333d49-2d24-44c9-ae77-c55ddc47bcca}</ProjectGuid>
+    <ProjectGuid>{8a0fedf8-efa8-4a78-85bc-5907b59458fa}</ProjectGuid>
     <Keyword>iOS</Keyword>
     <DefaultLanguage>en-GB</DefaultLanguage>
     <MinimumVisualStudioVersion>14.0</MinimumVisualStudioVersion>
@@ -45,14 +45,14 @@
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
-  <Import Project="$(ProjectDir)\..\Lib\FusionSDK.props" />
-  <Import Project="$(ProjectDir)\..\Lib\FusionSDK_AfterMSPropSheets.props" />
+  <Import Project="$(ProjectDir)\Lib\FusionSDK.props" />
+  <Import Project="$(ProjectDir)\Lib\FusionSDK_AfterMSPropSheets.props" />
   <ImportGroup Label="ExtensionSettings" />
   <ImportGroup Label="Shared">
     <Import Project="ZLine.Shared.vcxitems" Label="Shared" />
   </ImportGroup>
   <ItemGroup>
-    <ClInclude Include="..\Inc\iOS\MMFiOSMasterHeader.hpp" />
+    <ClInclude Include="Inc\iOS\MMFiOSMasterHeader.hpp" />
     <ClInclude Condition="exists('$(SolutionDir)Temp\$(ExtName)\Temp_ACECallTable.cpp')" Include="$(SolutionDir)Temp\$(ExtName)\Temp_ACECallTable.cpp" />
   </ItemGroup>
   <ItemGroup>

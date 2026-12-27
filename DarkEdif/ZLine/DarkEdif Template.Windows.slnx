@@ -1,0 +1,13 @@
+<Solution>
+  <Configurations>
+    <BuildType Name="Debug" />
+    <BuildType Name="Debug Unicode" />
+    <BuildType Name="Edittime" />
+    <BuildType Name="Edittime Unicode" />
+    <BuildType Name="Runtime" />
+    <BuildType Name="Runtime Unicode" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="DarkEdif Template.Shared.vcxitems" Id="8002a7ce-24a0-4994-bda4-2b208fa7d7c5" />
+  <Project Path="DarkEdif Template.Windows.vcxproj" Id="0fc68544-b3e5-4632-9bba-7a84eadfc38e" />
+</Solution>
