@@ -1,7 +1,4 @@
 #include "Common.hpp"
-#include "ZLine.hpp"
-
-ZLine zline;
 
 void Extension::LoadTextFromFile(const TCHAR* path)
 {

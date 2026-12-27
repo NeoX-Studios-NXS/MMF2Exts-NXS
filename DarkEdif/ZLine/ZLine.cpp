@@ -27,7 +27,7 @@ static bool IsValidUTF8(const std::string& str)
 		else if (c >= 0xC2 && c <= 0xDF)
 		{
 			len = 2;
-			cp = c && 0x1F;
+			cp = c & 0x1F;
 		}
 		else if (c >= 0xE0 && c <= 0xEF)
 		{
@@ -74,7 +74,7 @@ static bool IsValidUTF8(const std::string& str)
 // Converts a string to UTF8 for storing, and records their original encoding (If possible). False means truncated UTF16
 static bool DecodeToUTF8(std::string bytes, ZEncoding& enc, std::string& out)
 {
-	if (bytes.compare(0, 2, "\xEF\xBB\xBF") == 0)
+	if (bytes.compare(0, 3, "\xEF\xBB\xBF") == 0)
 	{
 		enc = ZEncoding::UTF8BOM;
 		out = bytes.substr(3);
@@ -168,7 +168,7 @@ ZError ZLine::LoadTextFromFile(const std::string& path)
 	std::string line;
 	while (std::getline(stream, line))
 	{
-		if (line.back() == '\r')
+		if (!line.empty() && line.back() == '\r')
 		{
 			line.pop_back();
 		}

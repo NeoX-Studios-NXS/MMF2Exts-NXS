@@ -1,15 +1,9 @@
 #include "Common.hpp"
-#include "ZLine.hpp"
-
-ZLine zline;
 
 const TCHAR * Extension::ErrorMessage()
 {
 	switch (zline.LastError())
 	{
-		case ZError::None:
-			return Runtime.CopyString(_T(""));
-
 		case ZError::NoPath:
 			return Runtime.CopyString(_T("No filepath provided"));
 
@@ -24,5 +18,8 @@ const TCHAR * Extension::ErrorMessage()
 
 		case ZError::OutOfMemory:
 			return Runtime.CopyString(_T("Out of memory. File is too large"));
+
+		default:
+			return Runtime.CopyString(_T(""));
 	}
 }

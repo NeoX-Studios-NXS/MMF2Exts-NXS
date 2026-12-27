@@ -1,5 +1,6 @@
 #pragma once
 #include "DarkEdif.hpp"
+#include "ZLine.hpp"
 
 class Extension final
 {
@@ -58,6 +59,7 @@ public:
 	*/
 
 	// int MyVariable;
+	ZLine zline;
 
 
 	/*  Add your actions, conditions and expressions as real class member
