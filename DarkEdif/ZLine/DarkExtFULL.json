@@ -84,47 +84,53 @@
 		],
 		"ExpressionMenu": [
 			[ "File",
-				[ 0, "Set text from file" ],
-				[ 1, "Set text from string" ],
+				[ 0, "Load text from file" ],
+				[ 1, "Load text from string" ],
 				[ 2, "Close" ],
 				[ 3, "Save" ],
 				[ 4, "Save as" ]
 			],
 			[ "Lines",
 				[ 5, "Current line" ],
-				[ 6, "Line at index" ],
-				[ 7, "Go to line" ]
+				[ 6, "Current line number" ],
+				[ 7, "Number of words" ],
+				[ 8, "Number of words in line" ],
+				[ 9, "Number of characters" ],
+				[ 10, "Number of characters in line" ],
+				[ 11, "Number of lines" ],
+				[ 12, "Line at index" ],
+				[ 13, "Go to line" ]
 			],
 			[ "Edit",
 				[ "Replace",
-					[ 8, "Replace word" ],
-					[ 9, "Replace word in line" ],
-					[ 10, "Replace line" ],
-					[ 11, "Replace line at index" ]
+					[ 14, "Replace word" ],
+					[ 15, "Replace word in line" ],
+					[ 16, "Replace line" ],
+					[ 17, "Replace line at index" ]
 				],
 				[ "Add",
-					[ 12, "Add word" ],
-					[ 13, "Add word in line" ],
-					[ 14, "Add line" ]
+					[ 18, "Add word" ],
+					[ 19, "Add word in line" ],
+					[ 20, "Add line" ]
 				],
 				[ "Subtract",
-					[ 15, "Subtract word" ],
-					[ 16, "Subtract word in line" ],
-					[ 17, "Subtract line" ],
-					[ 18, "Subtract line at index" ]
+					[ 21, "Subtract word" ],
+					[ 22, "Subtract word in line" ],
+					[ 23, "Subtract line" ],
+					[ 24, "Subtract line at index" ]
 				],
 				[ "Insert",
-					[ 19, "Insert word" ],
-					[ 20, "Insert word in line" ],
-					[ 21, "Insert line" ]
+					[ 25, "Insert word" ],
+					[ 26, "Insert word in line" ],
+					[ 27, "Insert line" ]
 				]
 			],
 			[ "Search",
-				[ 22, "Number of search results" ],
-				[ 23, "Search result at index" ]
+				[ 28, "Number of search results" ],
+				[ 29, "Search result at index" ]
 			],
-			[ 24, "Number of filters" ],
-			[ 25, "Loop index" ]
+			[ 30, "Number of filters" ],
+			[ 31, "Loop index" ]
 		],
 		"Actions": [
 			{
