@@ -4,30 +4,59 @@
 	"UK English": {
 		"About": {
 			"Name": "ZLine",
-			"Author": "NeoX-Studios-NXS (DrEzeanDev)",
-			"Comment": "Navigates through lines of a txt file. Supports get & set operations.",
-			"Copyright": "Copyright \u00A9 2026 by DrEzeanDev",
-			"Help": "",
-			"URL": ""
+			"Author": "DrEzeanDev",
+			"Comment": "All in one navigation and management solution for text files. Supports get-set operations, filtered searching, looping & inline retrieval.",
+			"Copyright": "Copyright \u00A9 2026 by NeoX Studios NXS",
+			"URL": "https://github.com/NeoX-Studios-NXS"
 		},
 		"ActionMenu": [
-			[ 0, "Open file" ]
+			[ 0, "Action Example" ],
+			"---",
+			[ "Sub Menu",
+				[ 1, "Second Action Example" ]
+			]
 		],
 		"ConditionMenu": [
+			[ 0, "Are two numbers equal?" ]
 		],
 		"ExpressionMenu": [
+			[ 0, "Add two numbers" ],
+			[ 1, "Hello world" ]
 		],
 		"Actions": [
 			{
-				"Title": "Open file %0",
+				"Title": "Action Example with parameter %0",
 				"Parameters": [
-					[ "Text", "File path" ]
+					[ "Integer", "Example Parameter" ]
 				]
+			},
+			{
+				"Title": "Second Action Example"
 			}
 		],
 		"Conditions": [
+			{
+				"Title": "%o : Are %0 and %1 equal?",
+				"Triggered": false,
+				"Parameters": [
+					[ "Integer", "First number" ],
+					[ "Integer", "Second number" ]
+				]
+			}
 		],
 		"Expressions": [
+			{
+				"Title": "Add(",
+				"Returns": "Integer",
+				"Parameters": [
+					[ "Integer", "First number" ],
+					[ "Integer", "Second number" ]
+				]
+			},
+			{
+				"Title": "HelloWorld$(",
+				"Returns": "Text"
+			}
 		]
 	}
 }

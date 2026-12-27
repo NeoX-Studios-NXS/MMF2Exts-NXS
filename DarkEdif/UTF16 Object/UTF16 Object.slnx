@@ -1,0 +1,9 @@
+<Solution>
+  <Configurations>
+    <BuildType Name="Debug Unicode" />
+    <BuildType Name="Edittime Unicode" />
+    <BuildType Name="Runtime Unicode" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="UTF16 Object.vcxproj" />
+</Solution>

@@ -1,0 +1,165 @@
+﻿{
+	"Identifier": "ZLNE",
+	"Dependencies": [ "" ],
+	"UK English": {
+		"About": {
+			"Name": "ZLine",
+			"Author": "DrEzeanDev",
+			"Comment": "All in one navigation and management solution for text files. Supports get-set operations, filtered searching, looping & inline retrieval.",
+			"Copyright": "Copyright \u00A9 2026 by NeoX Studios NXS",
+			"URL": "https://github.com/NeoX-Studios-NXS"
+		},
+		"ActionMenu": [
+			[ "File",
+				[ 0, "Load text from file" ],
+				[ 1, "Load text from string" ],
+				[ 2, "Close" ],
+				[ 3, "Save" ],
+				[ 4, "Save as" ]
+			],
+			[ "Navigation",
+				[ 5, "Next line" ],
+				[ 6, "Previous line" ],
+				[ 7, "First line" ],
+				[ 8, "Last line" ],
+				[ 9, "Next searched line" ],
+				[ 10, "Previous searched line" ],
+				[ 11, "First searched line" ],
+				[ 12, "Last searched line" ],
+				[ 13, "Go to line" ]
+			],
+			[ "Filter",
+				[ 14, "Add filter" ],
+				[ 15, "Remove filter" ],
+				[ 16, "Clear filters" ],
+				[ 17, "Search lines" ]
+			],
+			[ "Edit",
+				[ "Replace",
+					[ 18, "Replace word" ],
+					[ 19, "Replace word in line" ],
+					[ 20, "Replace line" ],
+					[ 21, "Replace line at index" ]
+				],
+				[ "Add",
+					[ 22, "Add word" ],
+					[ 23, "Add word in line" ],
+					[ 24, "Add line" ]
+				],
+				[ "Subtract",
+					[ 25, "Subtract word" ],
+					[ 26, "Subtract word in line" ],
+					[ 27, "Subtract line" ],
+					[ 28, "Subtract line at index" ]
+				],
+				[ "Insert",
+					[ 29, "Insert word" ],
+					[ 30, "Insert word in line" ],
+					[ 31, "Insert line" ]
+				],
+				[ 32, "Clear text" ]
+			],
+			[ "Loops",
+				[ 33, "Loop through each line" ],
+				[ 34, "Stop loop" ]
+			],
+			[ "Advanced",
+				[ 35, "Set default cursor position" ],
+				[ 36, "Reset default cursor position" ]
+			]
+		],
+		"ConditionMenu": [
+			[ 0, "On Error" ],
+			[ "File",
+				[ 1, "Is File Open?" ],
+				[ 2, "On File Open" ],
+				[ 3, "On File Close" ]
+			],
+			[ "Lines",
+				[ 4, "Does Current Line Contain?" ],
+				[ 5, "Does Specific Line Contain?" ]
+			],
+			[ 6, "On Search Success" ],
+			[ 7, "On Loop" ]
+		],
+		"ExpressionMenu": [
+			[ "File",
+				[ 0, "Set text from file" ],
+				[ 1, "Set text from string" ],
+				[ 2, "Close" ],
+				[ 3, "Save" ],
+				[ 4, "Save as" ]
+			],
+			[ "Lines",
+				[ 5, "Current line" ],
+				[ 6, "Line at index" ],
+				[ 7, "Go to line" ]
+			],
+			[ "Edit",
+				[ "Replace",
+					[ 8, "Replace word" ],
+					[ 9, "Replace word in line" ],
+					[ 10, "Replace line" ],
+					[ 11, "Replace line at index" ]
+				],
+				[ "Add",
+					[ 12, "Add word" ],
+					[ 13, "Add word in line" ],
+					[ 14, "Add line" ]
+				],
+				[ "Subtract",
+					[ 15, "Subtract word" ],
+					[ 16, "Subtract word in line" ],
+					[ 17, "Subtract line" ],
+					[ 18, "Subtract line at index" ]
+				],
+				[ "Insert",
+					[ 19, "Insert word" ],
+					[ 20, "Insert word in line" ],
+					[ 21, "Insert line" ]
+				]
+			],
+			[ "Search",
+				[ 22, "Number of search results" ],
+				[ 23, "Search result at index" ]
+			],
+			[ 24, "Number of filters" ],
+			[ 25, "Loop index" ]
+		],
+		"Actions": [
+			{
+				"Title": "Action Example with parameter %0",
+				"Parameters": [
+					[ "Integer", "Example Parameter" ]
+				]
+			},
+			{
+				"Title": "Second Action Example"
+			}
+		],
+		"Conditions": [
+			{
+				"Title": "%o : Are %0 and %1 equal?",
+				"Triggered": false,
+				"Parameters": [
+					[ "Integer", "First number" ],
+					[ "Integer", "Second number" ]
+				]
+			}
+		],
+		"Expressions": [
+			{
+				"Title": "Add(",
+				"Returns": "Integer",
+				"Parameters": [
+					[ "Integer", "First number" ],
+					[ "Integer", "Second number" ]
+				]
+			},
+			{
+				"Title": "HelloWorld$(",
+				"Returns": "Text"
+			}
+		]
+	}
+}
