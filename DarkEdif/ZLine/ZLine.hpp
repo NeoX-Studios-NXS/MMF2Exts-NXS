@@ -1,18 +1,28 @@
 #pragma once
-#include <fstream>
-#include <sstream>
 #include <string>
-#include <iostream>
+#include <vector>
 
 class ZLine
 {
 public:
-	// Define variables
-	int cursor;
-	std::string text;
+	bool LoadTextFromFile(const std::string& pathUtf8);
 
-	// Actions
-	std::string LoadTextFromFile(std::string& filepath);
+	bool IsOpen()
+	{
+		return open;
+	}
 
-	std::string LoadTextFromString(std::string& str);
+	size_t LineCount()
+	{
+		return lines.size();
+	}
+
+	const std::string& LineAt(size_t i)
+	{
+		return lines[i];
+	}
+
+private:
+	std::vector<std::string> lines;
+	bool open = false;
 };

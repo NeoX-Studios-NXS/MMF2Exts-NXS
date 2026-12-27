@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 18
-VisualStudioVersion = 18.13.12514.329 stable
+VisualStudioVersion = 18.13.12514.329
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "ZLine.Android", "ZLine.Android.vcxproj", "{F7003517-C0B6-4D81-A74E-A25D7E551C1C}"
 EndProject
@@ -111,8 +111,6 @@ Global
 		ZLine.Shared.vcxitems*{215ec798-f230-4834-8046-7e2f38d2b760}*SharedItemsImports = 4
 		ZLine.Shared.vcxitems*{d3ca4156-f86e-43cb-b6ee-bec1dcd64cce}*SharedItemsImports = 9
 		ZLine.Shared.vcxitems*{215ec798-f230-4834-8046-7e2f38d2b760}*SharedItemImports = 4
-		ZLine.Shared.vcxitems*{71998c28-8a6e-4242-8e4c-c8d5f2e0e184}*SharedItemImports = 4
-		ZLine.Shared.vcxitems*{8a0fedf8-efa8-4a78-85bc-5907b59458fa}*SharedItemImports = 4
 		ZLine.Shared.vcxitems*{d3ca4156-f86e-43cb-b6ee-bec1dcd64cce}*SharedItemImports = 9
 		ZLine.Shared.vcxitems*{f7003517-c0b6-4d81-a74e-a25d7e551c1c}*SharedItemImports = 4
 	EndGlobalSection
