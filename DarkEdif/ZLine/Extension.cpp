@@ -8,7 +8,7 @@ using namespace std::chrono_literals;
 
 #ifdef _WIN32
 Extension::Extension(RunObject* const _rdPtr, const EDITDATA* const edPtr, const CreateObjectInfo* const cobPtr) :
-	rdPtr(_rdPtr), rhPtr(_rdPtr->get_rHo()->get_AdRunHeader()), Runtime(this), FusionDebugger(this)
+	rdPtr(_rdPtr), rhPtr(_rdPtr->get_rHo()->get_AdRunHeader()), Runtime(this)
 #elif defined(__ANDROID__)
 Extension::Extension(const EDITDATA* const edPtr, const jobject javaExtPtr, const CreateObjectInfo* const cobPtr) :
 	javaExtPtr(javaExtPtr, "Extension::javaExtPtr from Extension ctor"),
@@ -23,13 +23,11 @@ Extension::Extension(const EDITDATA* const edPtr, void* const objCExtPtr, const 
 		IDs in the JSON here
 	*/
 
-	LinkAction(0, ActionExample);
-	LinkAction(1, SecondActionExample);
+	LinkAction(0, LoadTextFromFile);
 
-	LinkCondition(0, AreTwoNumbersEqual);
+	LinkCondition(0, OnError);
 
-	LinkExpression(0, Add);
-	LinkExpression(1, HelloWorld);
+	LinkExpression(32, ErrorMessage);
 
 	/*
 		This is where you'd do anything you'd do in CreateRunObject in the original SDK
@@ -43,29 +41,29 @@ Extension::Extension(const EDITDATA* const edPtr, void* const objCExtPtr, const 
 	// There can be nothing in the [] section of the lambda.
 	// If you're not sure about lambdas, you can remove this debugger stuff without any side effects;
 	// it's just an example of how to use the debugger. You can view it in Fusion itself to see.
-	FusionDebugger.AddItemToDebugger(
+	//FusionDebugger.AddItemToDebugger(
 		// Prefix before debugger value, and initial text; if we pass null for initial text, it uses reader func
-		_T("My text is: "sv), exampleDebuggerTextItem.c_str(),
+		//_T("My text is: "sv), exampleDebuggerTextItem.c_str(),
 		// reader function for your debug item
-		[](Extension* const ext, std::tstring& writeTo) {
-			writeTo = ext->exampleDebuggerTextItem;
-		},
+		//[](Extension* const ext, std::tstring& writeTo) {
+			//writeTo = ext->exampleDebuggerTextItem;
+		//},
 		// writer function (can be null if you don't want user to be able to edit it in debugger)
-		[](Extension* const ext, std::tstring& newText) {
-			ext->exampleDebuggerTextItem = newText;
-			return true; // accept the changes
-		}, 500, NULL
-	);
+		//[](Extension* const ext, std::tstring& newText) {
+			//ext->exampleDebuggerTextItem = newText;
+			//return true; // accept the changes
+		//}, 500, NULL
+	//);
 
 	// Read object DarkEdif properties; you can pass property name, or property index
 	// This will work on all platforms the same way.
 	// See edPtr->Props functions.
-	bool checkboxWithinFolder = edPtr->Props.IsPropChecked("Checkbox within folder"sv);
-	std::tstring editable6Text = edPtr->Props.GetPropertyStr("Editable 6"sv);
+	// bool checkboxWithinFolder = edPtr->Props.IsPropChecked("Checkbox within folder"sv);
+	// std::tstring editable6Text = edPtr->Props.GetPropertyStr("Editable 6"sv);
 
 	// These lines do nothing, but prevent the compiler warning the variables are unused
-	(void)checkboxWithinFolder;
-	(void)editable6Text;
+	// (void)checkboxWithinFolder;
+	// (void)editable6Text;
 
 #if TEXT_OEFLAG_EXTENSION
 	// Copy from edittime data into runtime data

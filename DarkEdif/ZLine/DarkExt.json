@@ -10,52 +10,32 @@
 			"URL": "https://github.com/NeoX-Studios-NXS"
 		},
 		"ActionMenu": [
-			[ 0, "Action Example" ],
-			"---",
-			[ "Sub Menu",
-				[ 1, "Second Action Example" ]
-			]
+			[ 0, "Load text from file" ]
 		],
 		"ConditionMenu": [
-			[ 0, "Are two numbers equal?" ]
+			[ 0, "On Error" ]
 		],
 		"ExpressionMenu": [
-			[ 0, "Add two numbers" ],
-			[ 1, "Hello world" ]
+			[ 32, "Last error message" ]
 		],
 		"Actions": [
 			{
-				"Title": "Action Example with parameter %0",
+				"Title": "Load text from file %0",
 				"Parameters": [
-					[ "Integer", "Example Parameter" ]
+					[ "String", "Filepath" ]
 				]
-			},
-			{
-				"Title": "Second Action Example"
 			}
 		],
 		"Conditions": [
 			{
-				"Title": "%o : Are %0 and %1 equal?",
-				"Triggered": false,
-				"Parameters": [
-					[ "Integer", "First number" ],
-					[ "Integer", "Second number" ]
-				]
+				"Title": "%o : On Error",
+				"Triggered": true
 			}
 		],
 		"Expressions": [
 			{
-				"Title": "Add(",
-				"Returns": "Integer",
-				"Parameters": [
-					[ "Integer", "First number" ],
-					[ "Integer", "Second number" ]
-				]
-			},
-			{
-				"Title": "HelloWorld$(",
-				"Returns": "Text"
+				"Title": "ErrorMessage$(",
+				"Returns": "String"
 			}
 		]
 	}

@@ -1,6 +1,9 @@
 #include "Common.hpp"
+#include "ZLine.hpp"
 
-bool Extension::AreTwoNumbersEqual(int First, int Second)
+ZLine zline;
+
+bool Extension::OnError()
 {
-	return First == Second;
+	return zline.LastError() != ZError::None;
 }

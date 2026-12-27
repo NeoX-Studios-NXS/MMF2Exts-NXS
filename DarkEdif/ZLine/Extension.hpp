@@ -1,4 +1,4 @@
-﻿#pragma once
+#pragma once
 #include "DarkEdif.hpp"
 
 class Extension final
@@ -43,10 +43,10 @@ public:
 	// ======================================
 
 	// To add items to the Fusion Debugger, just uncomment this line.
-	DarkEdif::FusionDebugger FusionDebugger;
+	//DarkEdif::FusionDebugger FusionDebugger;
 	// After enabling it, you run FusionDebugger.AddItemToDebugger() inside Extension's constructor
 	// As an example:
-	std::tstring exampleDebuggerTextItem;
+	//std::tstring exampleDebuggerTextItem;
 
 
 	/*  Add any data you want to store in your extension to this class
@@ -69,18 +69,13 @@ public:
 	*/
 
 	// Actions
-
-	void ActionExample(int ExampleParameter);
-	void SecondActionExample();
+	void LoadTextFromFile(const TCHAR* path);
 
 	// Conditions
-
-	bool AreTwoNumbersEqual(int FirstNumber, int SecondNumber);
+	bool OnError();
 
 	// Expressions
-
-	int Add(int FirstNumber, int SecondNumber);
-	const TCHAR * HelloWorld();
+	const TCHAR * ErrorMessage();
 
 	// Runs every tick of Fusion's runtime, can be toggled off and back on
 	REFLAG Handle();

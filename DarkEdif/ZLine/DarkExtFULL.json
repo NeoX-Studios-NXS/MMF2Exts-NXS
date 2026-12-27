@@ -130,7 +130,8 @@
 				[ 29, "Search result at index" ]
 			],
 			[ 30, "Number of filters" ],
-			[ 31, "Loop index" ]
+			[ 31, "Loop index" ],
+			[ 32, "Error message" ]
 		],
 		"Actions": [
 			{

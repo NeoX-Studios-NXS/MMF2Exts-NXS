@@ -2,10 +2,29 @@
 #include <string>
 #include <vector>
 
+enum class ZError
+{
+	None,
+	NoPath,
+	FileNotFound,
+	CannotOpen,
+	InvalidEncoding,
+	OutOfMemory
+};
+
+enum class ZEncoding
+{
+	UTF8,
+	UTF8BOM,
+	UTF16LE,
+	UTF16BE,
+	ANSI
+};
+
 class ZLine
 {
 public:
-	bool LoadTextFromFile(const std::string& pathUtf8);
+	ZError LoadTextFromFile(const std::string& path);
 
 	bool IsOpen()
 	{
@@ -22,7 +41,19 @@ public:
 		return lines[i];
 	}
 
+	ZError LastError()
+	{
+		return lastError;
+	}
+
+	ZEncoding Encoding()
+	{
+		return encoding;
+	}
+
 private:
 	std::vector<std::string> lines;
+	ZEncoding encoding = ZEncoding::UTF8;
+	ZError lastError = ZError::None;
 	bool open = false;
 };

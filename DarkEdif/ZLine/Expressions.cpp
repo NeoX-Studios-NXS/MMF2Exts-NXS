@@ -1,11 +1,28 @@
 #include "Common.hpp"
+#include "ZLine.hpp"
 
-int Extension::Add(int First, int Second)
-{
-	return First + Second;
-}
+ZLine zline;
 
-const TCHAR * Extension::HelloWorld()
+const TCHAR * Extension::ErrorMessage()
 {
-	return Runtime.CopyString(_T("Hello world!"));
+	switch (zline.LastError())
+	{
+		case ZError::None:
+			return Runtime.CopyString(_T(""));
+
+		case ZError::NoPath:
+			return Runtime.CopyString(_T("No filepath provided"));
+
+		case ZError::FileNotFound:
+			return Runtime.CopyString(_T("File was not found at provided location"));
+
+		case ZError::CannotOpen:
+			return Runtime.CopyString(_T("Could not open or access file"));
+
+		case ZError::InvalidEncoding:
+			return Runtime.CopyString(_T("Provided encoding is not supported"));
+
+		case ZError::OutOfMemory:
+			return Runtime.CopyString(_T("Out of memory. File is too large"));
+	}
 }
