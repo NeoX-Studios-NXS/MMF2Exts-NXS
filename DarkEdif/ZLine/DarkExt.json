@@ -16,7 +16,7 @@
 			[ 0, "On Error" ]
 		],
 		"ExpressionMenu": [
-			[ 32, "Last error message" ]
+			[ 0, "Last error message" ]
 		],
 		"Actions": [
 			{

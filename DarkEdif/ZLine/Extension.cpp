@@ -27,7 +27,7 @@ Extension::Extension(const EDITDATA* const edPtr, void* const objCExtPtr, const 
 
 	LinkCondition(0, OnError);
 
-	LinkExpression(32, ErrorMessage);
+	LinkExpression(0, ErrorMessage);
 
 	/*
 		This is where you'd do anything you'd do in CreateRunObject in the original SDK
