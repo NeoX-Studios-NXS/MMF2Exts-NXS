@@ -76,6 +76,8 @@ public:
 	void Close();
 	void Save(int encodingId, int lineEndingId);
 	void SaveAs(const TCHAR* path, int encodingId, int lineEndingId);
+	void NextLine();
+	void PreviousLine();
 
 	// Conditions
 	bool OnError();

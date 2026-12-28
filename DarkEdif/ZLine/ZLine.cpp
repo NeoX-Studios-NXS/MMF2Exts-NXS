@@ -136,6 +136,12 @@ static std::vector<std::string> SplitLines(const std::string& text)
 	return newLines;
 }
 
+// Checks if the cursor is in bounds
+static bool CursorInBounds(size_t pos, size_t lineCount)
+{
+	return pos < lineCount || (lineCount == 0 && pos == 0);
+}
+
 // Attemps to load the current text from a file. Throws an error if it cannot find the file, the file cannot be accessed, the file is too large or the file is invalid
 ZError ZLine::LoadTextFromFile(const std::string& path)
 {
@@ -194,10 +200,19 @@ ZError ZLine::LoadTextFromFile(const std::string& path)
 		return fail(ZError::InvalidEncoding);
 	}
 
-	lines = SplitLines(text);
+	std::vector<std::string> newLines = SplitLines(text);
+
+	// Default cursor position must be a real line
+	if (!CursorInBounds(defaultCursorPos, newLines.size()))
+	{
+		return fail(ZError::CursorPosOutOfBounds);
+	}
+
+	lines = std::move(newLines);
 	encoding = enc;
 	filepath = path;
 	endsWithNewLine = !text.empty() && text.back() == '\n';
+	currentLine = defaultCursorPos;
 	open = true;
 	return ZError::None;
 }
@@ -205,8 +220,26 @@ ZError ZLine::LoadTextFromFile(const std::string& path)
 // Loads an existing string (A string defined in editor) into the current text
 ZError ZLine::LoadTextFromString(const std::string& text)
 {
-	lines = SplitLines(text);
+	// Fallback in case of an error
+	auto fail = [&](ZError err)
+	{
+		lastError = err;
+		return err;
+	};
+
+	std::vector<std::string> newLines = SplitLines(text);
+
+	// Default cursor position must be a real line
+	if (!CursorInBounds(defaultCursorPos, newLines.size()))
+	{
+		return fail(ZError::CursorPosOutOfBounds);
+	}
+
+	lines = std::move(newLines);
 	encoding = ZEncoding::UTF8;
+	filepath.clear();
+	endsWithNewLine = !text.empty() && text.back() == '\n';
+	currentLine = defaultCursorPos;
 	open = true;
 	return ZError::None;
 }
@@ -352,4 +385,56 @@ ZError ZLine::Save(int encodingId, int lineEndingId)
 ZError ZLine::SaveAs(const std::string& path, int encodingId, int lineEndingId)
 {
 	return Write(path, encodingId, lineEndingId);
+}
+
+// Moves the cursor to the next line
+ZError ZLine::NextLine()
+{
+	// Fallback in case of an error
+	auto fail = [&](ZError err)
+	{
+		lastError = err;
+		return err;
+	};
+
+	// Something has to be loaded
+	if (!open)
+	{
+		return fail(ZError::NoFileLoaded);
+	}
+
+	// Cursor's index must be in bounds
+	if (currentLine + 1 >= lines.size())
+	{
+		return fail(ZError::CursorPosOutOfBounds);
+	}
+
+	currentLine++;
+	return ZError::None;
+}
+
+// Moves the cursor to the previous line
+ZError ZLine::PreviousLine()
+{
+	// Fallback in case of an error
+	auto fail = [&](ZError err)
+	{
+		lastError = err;
+		return err;
+	};
+
+	// Something has to be loaded
+	if (!open)
+	{
+		return fail(ZError::NoFileLoaded);
+	}
+
+	// Cursor's index must be in bounds
+	if (currentLine == 0)
+	{
+		return fail(ZError::CursorPosOutOfBounds);
+	}
+
+	currentLine--;
+	return ZError::None;
 }

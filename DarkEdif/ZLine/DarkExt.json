@@ -16,6 +16,10 @@
 				[ 2, "Close" ],
 				[ 3, "Save" ],
 				[ 4, "Save As" ]
+			],
+			[ "Navigation",
+				[ 5, "Next line" ],
+				[ 6, "Previous line" ]
 			]
 		],
 		"ConditionMenu": [
@@ -60,6 +64,12 @@
 					[ "Integer", "Encoding (0 for UTF8, 1 for UTF8BOM, 2 for UTF16LE, 3 for UTF16BE and 4 for ANSI)" ],
 					[ "Integer", "Line ending style (0 for CRLF, 1 for LF and 2 for CR)" ]
 				]
+			},
+			{
+				"Title": "Next line"
+			},
+			{
+				"Title":"Previous line"
 			}
 		],
 		"Conditions": [

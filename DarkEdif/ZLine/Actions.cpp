@@ -18,6 +18,10 @@ void Extension::LoadTextFromString(const TCHAR* text)
 	{
 		Runtime.GenerateEvent(2);
 	}
+	else
+	{
+		Runtime.GenerateEvent(0);
+	}
 }
 
 void Extension::Close()
@@ -51,6 +55,22 @@ void Extension::SaveAs(const TCHAR* path, int encodingId, int lineEndingId)
 		Runtime.GenerateEvent(4);
 	}
 	else
+	{
+		Runtime.GenerateEvent(0);
+	}
+}
+
+void Extension::NextLine()
+{
+	if (zline.NextLine() != ZError::None)
+	{
+		Runtime.GenerateEvent(0);
+	}
+}
+
+void Extension::PreviousLine()
+{
+	if (zline.PreviousLine() != ZError::None)
 	{
 		Runtime.GenerateEvent(0);
 	}

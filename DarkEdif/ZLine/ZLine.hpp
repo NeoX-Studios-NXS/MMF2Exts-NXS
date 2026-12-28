@@ -13,7 +13,8 @@ enum class ZError
 	NoFileLoaded,
 	InvalidParameter,
 	CannotWrite,
-	UnrepresentableChars
+	UnrepresentableChars,
+	CursorPosOutOfBounds
 };
 
 enum class ZEncoding
@@ -45,6 +46,10 @@ public:
 
 	ZError SaveAs(const std::string& target, int encodingID, int endingID);
 
+	ZError NextLine();
+
+	ZError PreviousLine();
+
 	bool IsOpen()
 	{
 		return open;
@@ -54,6 +59,13 @@ public:
 	{
 		return lines.size();
 	}
+
+	size_t CurrentLine()
+	{
+		return currentLine;
+	}
+
+	const std::string& CurrentLineText();
 
 	const std::string& LineAt(size_t i)
 	{
@@ -79,4 +91,6 @@ private:
 	bool open = false;
 	std::string filepath;
 	bool endsWithNewLine = false;
+	size_t defaultCursorPos = 0;
+	size_t currentLine = defaultCursorPos;
 };

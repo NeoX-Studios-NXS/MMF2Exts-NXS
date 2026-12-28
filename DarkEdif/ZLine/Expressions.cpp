@@ -31,6 +31,9 @@ const TCHAR* Extension::ErrorMessage()
 		case ZError::UnrepresentableChars:
 			return Runtime.CopyString(_T("Current text contains characters unsupported by the chosen encoding"));
 
+		case ZError::CursorPosOutOfBounds:
+			return Runtime.CopyString(_T("Cursor position is out of bounds"));
+
 		default:
 			return Runtime.CopyString(_T(""));
 	}
