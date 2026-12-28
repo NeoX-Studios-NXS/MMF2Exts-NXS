@@ -117,7 +117,7 @@ static bool DecodeToUTF8(std::string bytes, ZEncoding& enc, std::string& out)
 	return true;
 }
 
-// Attemps to load the current text from a file. Throws an error if it cannot find the file, or it is invalid
+// Attemps to load the current text from a file. Throws an error if it cannot find the file, the file cannot be accessed, the file is too large or the file is invalid
 ZError ZLine::LoadTextFromFile(const std::string& path)
 {
 	// Fallback in case of an error
@@ -148,6 +148,19 @@ ZError ZLine::LoadTextFromFile(const std::string& path)
 	if (!file || std::filesystem::is_directory(p, ec))
 	{
 		return fail(ZError::CannotOpen);
+	}
+
+	uintmax_t size = std::filesystem::file_size(p, ec);
+
+	// The file has to be small enough to load
+	if (ec)
+	{
+		return fail(ZError::CannotOpen);
+	}
+
+	if (size > maxFileBytes)
+	{
+		return fail(ZError::OutOfMemory);
 	}
 
 	std::stringstream buffer;
