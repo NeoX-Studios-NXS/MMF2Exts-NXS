@@ -78,6 +78,8 @@ public:
 	void SaveAs(const TCHAR* path, int encodingId, int lineEndingId);
 	void NextLine();
 	void PreviousLine();
+	void FirstLine();
+	void LastLine();
 
 	// Conditions
 	bool OnError();
@@ -88,6 +90,19 @@ public:
 
 	// Expressions
 	const TCHAR* ErrorMessage();
+	const TCHAR* LoadTextFromFileExp(const TCHAR* path);
+	const TCHAR* LoadTextFromStringExp(const TCHAR* text);
+	const TCHAR* CloseExp();
+	const TCHAR* SaveExp(int encodingId, int lineEndingId);
+	const TCHAR* SaveAsExp(const TCHAR* path, int encodingId, int lineEndingId);
+	const TCHAR* CurrentLine();
+	int CurrentLineNum();
+	int NumWords();
+	int NumWordsInLine(int index);
+	int NumChars();
+	int NumCharsInLine(int index);
+	int NumLines();
+	const TCHAR* LineAtIndex(int index);
 
 	// Runs every tick of Fusion's runtime, can be toggled off and back on
 	REFLAG Handle();

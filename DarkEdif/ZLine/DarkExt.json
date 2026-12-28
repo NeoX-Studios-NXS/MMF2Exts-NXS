@@ -5,7 +5,7 @@
 		"About": {
 			"Name": "ZLine",
 			"Author": "DrEzeanDev",
-			"Comment": "All in one navigation and management solution for text files. Supports get-set operations, filtered searching, looping & inline retrieval.",
+			"Comment": "All in one navigation and management solution for text files. Supports get-set operations, filtered searching, looping and inline retrieval.",
 			"Copyright": "Copyright \u00A9 2026 by NeoX Studios NXS",
 			"URL": "https://github.com/NeoX-Studios-NXS"
 		},
@@ -15,11 +15,13 @@
 				[ 1, "Load text from string" ],
 				[ 2, "Close" ],
 				[ 3, "Save" ],
-				[ 4, "Save As" ]
+				[ 4, "Save as" ]
 			],
 			[ "Navigation",
 				[ 5, "Next line" ],
-				[ 6, "Previous line" ]
+				[ 6, "Previous line" ],
+				[ 7, "First line" ],
+				[ 8, "Last line" ]
 			]
 		],
 		"ConditionMenu": [
@@ -32,7 +34,24 @@
 			]
 		],
 		"ExpressionMenu": [
-			[ 0, "Last error message" ]
+			[ 0, "Last error message" ],
+			[ "File",
+				[ 1, "Load text from file" ],
+				[ 2, "Load text from string" ],
+				[ 3, "Close" ],
+				[ 4, "Save" ],
+				[ 5, "Save as" ]
+			],
+			[ "Lines",
+				[ 6, "Current line" ],
+				[ 7, "Current line number" ],
+				[ 8, "Number of words" ],
+				[ 9, "Number of words in line" ],
+				[ 10, "Number of characters" ],
+				[ 11, "Number of characters in line" ],
+				[ 12, "Number of lines" ],
+				[ 13, "Line at index" ]
+			]
 		],
 		"Actions": [
 			{
@@ -70,6 +89,12 @@
 			},
 			{
 				"Title":"Previous line"
+			},
+			{
+				"Title":"First line"
+			},
+			{
+				"Title": "Last line"
 			}
 		],
 		"Conditions": [
@@ -98,6 +123,82 @@
 			{
 				"Title": "ErrorMessage$(",
 				"Returns": "String"
+			},
+			{
+				"Title": "LoadTextFromFile$(",
+				"Returns": "String",
+				"Parameters": [
+					[ "String", "File path" ]
+				]
+			},
+			{
+				"Title": "LoadTextFromString$(",
+				"Returns": "String",
+				"Parameters": [
+					[ "String", "Text" ]
+				]
+			},
+			{
+				"Title": "Close$(",
+				"Returns": "String"
+			},
+			{
+				"Title": "Save$(",
+				"Returns": "String",
+				"Parameters": [
+					[ "Integer", "Encoding (0 for UTF8, 1 for UTF8BOM, 2 for UTF16LE, 3 for UTF16BE and 4 for ANSI)" ],
+					[ "Integer", "Line ending style (0 for CRLF, 1 for LF and 2 for CR)" ]
+				]
+			},
+			{
+				"Title": "SaveAs$(",
+				"Returns": "String",
+				"Parameters": [
+					[ "String", "File path" ],
+					[ "Integer", "Encoding (0 for UTF8, 1 for UTF8BOM, 2 for UTF16LE, 3 for UTF16BE and 4 for ANSI)" ],
+					[ "Integer", "Line ending style (0 for CRLF, 1 for LF and 2 for CR)" ]
+				]
+			},
+			{
+				"Title": "CurrentLine$(",
+				"Returns": "String"
+			},
+			{
+				"Title": "CurrentLineNum(",
+				"Returns": "Integer"
+			},
+			{
+				"Title": "NumWords(",
+				"Returns": "Integer"
+			},
+			{
+				"Title": "NumWordsInLine(",
+				"Returns": "Integer",
+				"Parameters": [
+					[ "Integer", "Line index" ]
+				]
+			},
+			{
+				"Title": "NumChars(",
+				"Returns": "Integer"
+			},
+			{
+				"Title": "NumCharsInLine(",
+				"Returns": "Integer",
+				"Parameters": [
+					[ "Integer", "Line index" ]
+				]
+			},
+			{
+				"Title": "NumLines(",
+				"Returns": "Integer"
+			},
+			{
+				"Title": "LineAtIndex$(",
+				"Returns": "String",
+				"Parameters": [
+					[ "Integer", "Line index" ]
+				]
 			}
 		]
 	}

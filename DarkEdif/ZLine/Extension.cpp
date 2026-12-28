@@ -30,6 +30,8 @@ Extension::Extension(const EDITDATA* const edPtr, void* const objCExtPtr, const 
 	LinkAction(4, SaveAs);
 	LinkAction(5, NextLine);
 	LinkAction(6, PreviousLine);
+	LinkAction(7, FirstLine);
+	LinkAction(8, LastLine);
 
 	LinkCondition(0, OnError);
 	LinkCondition(1, IsTextLoaded);
@@ -38,6 +40,19 @@ Extension::Extension(const EDITDATA* const edPtr, void* const objCExtPtr, const 
 	LinkCondition(4, OnSave);
 
 	LinkExpression(0, ErrorMessage);
+	LinkExpression(1, LoadTextFromFileExp);
+	LinkExpression(2, LoadTextFromStringExp);
+	LinkExpression(3, CloseExp);
+	LinkExpression(4, SaveExp);
+	LinkExpression(5, SaveAsExp);
+	LinkExpression(6, CurrentLine);
+	LinkExpression(7, CurrentLineNum);
+	LinkExpression(8, NumWords);
+	LinkExpression(9, NumWordsInLine);
+	LinkExpression(10, NumChars);
+	LinkExpression(11, NumCharsInLine);
+	LinkExpression(12, NumLines);
+	LinkExpression(13, LineAtIndex);
 
 	/*
 		This is where you'd do anything you'd do in CreateRunObject in the original SDK

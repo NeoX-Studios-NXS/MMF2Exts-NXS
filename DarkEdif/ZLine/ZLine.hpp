@@ -14,7 +14,8 @@ enum class ZError
 	InvalidParameter,
 	CannotWrite,
 	UnrepresentableChars,
-	CursorPosOutOfBounds
+	CursorPosOutOfBounds,
+	IndexOutOfBounds
 };
 
 enum class ZEncoding
@@ -50,6 +51,26 @@ public:
 
 	ZError PreviousLine();
 
+	ZError FirstLine();
+
+	ZError LastLine();
+
+	ZError GetLineText(int index, std::string& out);
+
+	ZError GetWordCount(int index, int& out);
+
+	ZError GetCharCount(int index, int& out);
+
+	ZError LastError()
+	{
+		return lastError;
+	}
+
+	ZEncoding Encoding()
+	{
+		return encoding;
+	}
+
 	bool IsOpen()
 	{
 		return open;
@@ -65,32 +86,17 @@ public:
 		return currentLine;
 	}
 
-	const std::string& CurrentLineText();
-
-	const std::string& LineAt(size_t i)
-	{
-		return lines[i];
-	}
-
-	ZError LastError()
-	{
-		return lastError;
-	}
-
-	ZEncoding Encoding()
-	{
-		return encoding;
-	}
-
 private:
+	ZError lastError = ZError::None;
 	ZError Write(const std::string& target, int encodingId, int lineEndingId);
+	ZEncoding encoding = ZEncoding::UTF8;
 
 	std::vector<std::string> lines;
-	ZEncoding encoding = ZEncoding::UTF8;
-	ZError lastError = ZError::None;
-	bool open = false;
 	std::string filepath;
+
+	bool open = false;
 	bool endsWithNewLine = false;
+
 	size_t defaultCursorPos = 0;
 	size_t currentLine = defaultCursorPos;
 };

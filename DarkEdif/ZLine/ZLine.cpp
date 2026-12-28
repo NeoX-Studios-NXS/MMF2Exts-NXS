@@ -438,3 +438,148 @@ ZError ZLine::PreviousLine()
 	currentLine--;
 	return ZError::None;
 }
+
+// Moves the cursor to the first line
+ZError ZLine::FirstLine()
+{
+	// Fallback in case of an error
+	auto fail = [&](ZError err)
+	{
+		lastError = err;
+		return err;
+	};
+
+	// Something has to be loaded
+	if (!open)
+	{
+		return fail(ZError::NoFileLoaded);
+	}
+
+	currentLine = 0;
+	return ZError::None;
+}
+
+// Moves the cursor to the last line
+ZError ZLine::LastLine()
+{
+	// Fallback in case of an error
+	auto fail = [&](ZError err)
+	{
+		lastError = err;
+		return err;
+	};
+
+	// Something has to be loaded
+	if (!open)
+	{
+		return fail(ZError::NoFileLoaded);
+	}
+
+	currentLine = lines.size() - 1;
+	return ZError::None;
+}
+
+// Attempts to retrieve the text of a specified line
+ZError ZLine::GetLineText(int index, std::string& out)
+{
+	// Fallback in case of an error
+	auto fail = [&](ZError err)
+	{
+		lastError = err;
+		return err;
+	};
+
+	out.clear();
+
+	// Something has to be loaded
+	if (!open)
+	{
+		return fail(ZError::NoFileLoaded);
+	}
+
+	// Index cannot be out of bounds
+	if (index < 0 || static_cast<size_t>(index) >= lines.size())
+	{
+		return fail(ZError::IndexOutOfBounds);
+	}
+
+	out = lines[index];
+	return ZError::None;
+}
+
+// Attempts to count the words in a specified line. A word is anything separated by a space
+ZError ZLine::GetWordCount(int index, int& out)
+{
+	// Fallback in case of an error
+	auto fail = [&](ZError err)
+	{
+		lastError = err;
+		return err;
+	};
+
+	out = 0;
+
+	// Something has to be loaded
+	if (!open)
+	{
+		return fail(ZError::NoFileLoaded);
+	}
+
+	// Index cannot be out of bounds
+	if (index < 0 || static_cast<size_t>(index) >= lines.size())
+	{
+		return fail(ZError::IndexOutOfBounds);
+	}
+
+	bool inWord = false;
+	for (char c : lines[index])
+	{
+		// Both spaces & tabs separate words
+		if (c == ' ' || c == '\t')
+		{
+			inWord = false;
+		}
+		else if (!inWord)
+		{
+			inWord = true;
+			++out;
+		}
+	}
+
+	return ZError::None;
+}
+
+// Attempts to count the characters in a specific line
+ZError ZLine::GetCharCount(int index, int& out)
+{
+	// Fallback in case of an error
+	auto fail = [&](ZError err)
+	{
+		lastError = err;
+		return err;
+	};
+
+	out = 0;
+
+	// Something has to be loaded
+	if (!open)
+	{
+		return fail(ZError::NoFileLoaded);
+	}
+
+	// Index cannot be out of bounds
+	if (index < 0 || static_cast<size_t>(index) >= lines.size())
+	{
+		return fail(ZError::IndexOutOfBounds);
+	}
+
+	for (unsigned char c : lines[index])
+	{
+		if ((c & 0xC0) != 0x80)
+		{
+			++out;
+		}
+	}
+
+	return ZError::None;
+}

@@ -34,7 +34,132 @@ const TCHAR* Extension::ErrorMessage()
 		case ZError::CursorPosOutOfBounds:
 			return Runtime.CopyString(_T("Cursor position is out of bounds"));
 
+		case ZError::IndexOutOfBounds:
+			return Runtime.CopyString(_T("Provided index is out of bounds"));
+
 		default:
 			return Runtime.CopyString(_T(""));
 	}
+}
+
+const TCHAR* Extension::LoadTextFromFileExp(const TCHAR* path)
+{
+	if (zline.LoadTextFromFile(DarkEdif::TStringToUTF8(path)) == ZError::None)
+	{
+		Runtime.GenerateEvent(2);
+	}
+	else
+	{
+		Runtime.GenerateEvent(0);
+	}
+
+	return Runtime.CopyString(_T(""));
+}
+
+const TCHAR* Extension::LoadTextFromStringExp(const TCHAR* text)
+{
+	if (zline.LoadTextFromString(DarkEdif::TStringToUTF8(text)) == ZError::None)
+	{
+		Runtime.GenerateEvent(2);
+	}
+	else
+	{
+		Runtime.GenerateEvent(0);
+	}
+
+	return Runtime.CopyString(_T(""));
+}
+
+const TCHAR* Extension::CloseExp()
+{
+	if (zline.Close() == ZError::None)
+	{
+		Runtime.GenerateEvent(3);
+	}
+	else
+	{
+		Runtime.GenerateEvent(0);
+	}
+
+	return Runtime.CopyString(_T(""));
+}
+
+const TCHAR* Extension::SaveExp(int encodingId, int lineEndingId)
+{
+	if (zline.Save(encodingId, lineEndingId) == ZError::None)
+	{
+		Runtime.GenerateEvent(4);
+	}
+	else
+	{
+		Runtime.GenerateEvent(0);
+	}
+
+	return Runtime.CopyString(_T(""));
+}
+
+const TCHAR* Extension::SaveAsExp(const TCHAR* path, int encodingId, int lineEndingId)
+{
+	if (zline.SaveAs(DarkEdif::TStringToUTF8(path), encodingId, lineEndingId) == ZError::None)
+	{
+		Runtime.GenerateEvent(4);
+	}
+	else
+	{
+		Runtime.GenerateEvent(0);
+	}
+
+	return Runtime.CopyString(_T(""));
+}
+
+const TCHAR* Extension::CurrentLine()
+{
+	std::string text;
+	zline.GetLineText((int)zline.CurrentLine(), text);
+	return Runtime.CopyString(DarkEdif::UTF8ToTString(text).c_str());
+}
+
+int Extension::CurrentLineNum()
+{
+	return (int)zline.CurrentLine();
+}
+
+int Extension::NumWords()
+{
+	int count = 0;
+	zline.GetWordCount((int)zline.CurrentLine(), count);
+	return count;
+}
+
+int Extension::NumWordsInLine(int index)
+{
+	int count = 0;
+	zline.GetWordCount(index, count);
+	return count;
+}
+
+int Extension::NumChars()
+{
+	int count = 0;
+	zline.GetCharCount((int)zline.CurrentLine(), count);
+	return count;
+}
+
+int Extension::NumCharsInLine(int index)
+{
+	int count = 0;
+	zline.GetCharCount(index, count);
+	return count;
+}
+
+int Extension::NumLines()
+{
+	return zline.LineCount();
+}
+
+const TCHAR* Extension::LineAtIndex(int index)
+{
+	std::string text;
+	zline.GetLineText(index, text);
+	return Runtime.CopyString(DarkEdif::UTF8ToTString(text).c_str());
 }

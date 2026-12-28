@@ -75,3 +75,19 @@ void Extension::PreviousLine()
 		Runtime.GenerateEvent(0);
 	}
 }
+
+void Extension::FirstLine()
+{
+	if (zline.FirstLine() != ZError::None)
+	{
+		Runtime.GenerateEvent(0);
+	}
+}
+
+void Extension::LastLine()
+{
+	if (zline.LastLine() != ZError::None)
+	{
+		Runtime.GenerateEvent(0);
+	}
+}
