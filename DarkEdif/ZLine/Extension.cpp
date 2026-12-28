@@ -24,6 +24,8 @@ Extension::Extension(const EDITDATA* const edPtr, void* const objCExtPtr, const 
 	*/
 
 	LinkAction(0, LoadTextFromFile);
+	LinkAction(1, LoadTextFromString);
+	LinkAction(2, Close);
 
 	LinkCondition(0, OnError);
 

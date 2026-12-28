@@ -72,12 +72,14 @@ public:
 
 	// Actions
 	void LoadTextFromFile(const TCHAR* path);
+	void LoadTextFromString(const TCHAR* text);
+	void Close();
 
 	// Conditions
 	bool OnError();
 
 	// Expressions
-	const TCHAR * ErrorMessage();
+	const TCHAR* ErrorMessage();
 
 	// Runs every tick of Fusion's runtime, can be toggled off and back on
 	REFLAG Handle();

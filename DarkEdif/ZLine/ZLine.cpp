@@ -117,6 +117,25 @@ static bool DecodeToUTF8(std::string bytes, ZEncoding& enc, std::string& out)
 	return true;
 }
 
+// Assembles the lines of a file/string, and stores them
+static std::vector<std::string> SplitLines(const std::string& text)
+{
+	std::vector<std::string> newLines;
+	std::istringstream stream(text);
+	std::string line;
+	while (std::getline(stream, line))
+	{
+		if (!line.empty() && line.back() == '\r') // Strips the Windows \r
+		{
+			line.pop_back();
+		}
+
+		newLines.push_back(line);
+	}
+
+	return newLines;
+}
+
 // Attemps to load the current text from a file. Throws an error if it cannot find the file, the file cannot be accessed, the file is too large or the file is invalid
 ZError ZLine::LoadTextFromFile(const std::string& path)
 {
@@ -175,22 +194,40 @@ ZError ZLine::LoadTextFromFile(const std::string& path)
 		return fail(ZError::InvalidEncoding);
 	}
 
-	// Assembles the lines. Strips the Windows \r
-	std::vector<std::string> newLines;
-	std::istringstream stream(text);
-	std::string line;
-	while (std::getline(stream, line))
-	{
-		if (!line.empty() && line.back() == '\r')
-		{
-			line.pop_back();
-		}
-
-		newLines.push_back(line);
-	}
-
-	lines = std::move(newLines);
+	lines = SplitLines(text);
 	encoding = enc;
 	open = true;
+	return ZError::None;
+}
+
+// Loads an existing string (A string defined in editor) into the current text
+ZError ZLine::LoadTextFromString(const std::string& text)
+{
+	lines = SplitLines(text);
+	encoding = ZEncoding::UTF8;
+	open = true;
+	return ZError::None;
+}
+
+// Closes a file/clears current text
+ZError ZLine::Close()
+{
+	// Fallback in case of an error
+	auto fail = [&](ZError err)
+	{
+		lastError = err;
+		return err;
+	};
+
+	// Something has to be loaded
+	if (!open)
+	{
+		return fail(ZError::NoFileLoaded);
+	}
+
+	// Clear() keeps memory allocated. Swapping with am empty vector frees it (According to Google at least)
+	std::vector<std::string>().swap(lines);
+	encoding = ZEncoding::UTF8;
+	open = false;
 	return ZError::None;
 }

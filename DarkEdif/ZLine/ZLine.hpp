@@ -9,7 +9,8 @@ enum class ZError
 	FileNotFound,
 	CannotOpen,
 	InvalidEncoding,
-	OutOfMemory
+	OutOfMemory,
+	NoFileLoaded
 };
 
 enum class ZEncoding
@@ -25,6 +26,10 @@ class ZLine
 {
 public:
 	ZError LoadTextFromFile(const std::string& path);
+
+	ZError LoadTextFromString(const std::string& text);
+
+	ZError Close();
 
 	bool IsOpen()
 	{

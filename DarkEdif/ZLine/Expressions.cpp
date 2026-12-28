@@ -1,6 +1,6 @@
 #include "Common.hpp"
 
-const TCHAR * Extension::ErrorMessage()
+const TCHAR* Extension::ErrorMessage()
 {
 	switch (zline.LastError())
 	{
@@ -18,6 +18,9 @@ const TCHAR * Extension::ErrorMessage()
 
 		case ZError::OutOfMemory:
 			return Runtime.CopyString(_T("Out of memory. File is too large"));
+
+		case ZError::NoFileLoaded:
+			return Runtime.CopyString(_T("No file or string has been loaded"));
 
 		default:
 			return Runtime.CopyString(_T(""));
