@@ -196,6 +196,8 @@ ZError ZLine::LoadTextFromFile(const std::string& path)
 
 	lines = SplitLines(text);
 	encoding = enc;
+	filepath = path;
+	endsWithNewLine = !text.empty() && text.back() == '\n';
 	open = true;
 	return ZError::None;
 }
@@ -230,4 +232,124 @@ ZError ZLine::Close()
 	encoding = ZEncoding::UTF8;
 	open = false;
 	return ZError::None;
+}
+
+// Attempts to write the current text to a file
+ZError ZLine::Write(const std::string& target, int encodingId, int lineEndingId)
+{
+	// Fallback in case of an error
+	auto fail = [&](ZError err)
+	{
+		lastError = err;
+		return err;
+	};
+
+	// Something has to be loaded
+	if (!open)
+	{
+		return fail(ZError::NoFileLoaded);
+	}
+
+	// The filepath cannot be empty
+	if (target.empty())
+	{
+		return fail(ZError::NoPath);
+	}
+
+	// Param IDs cannot be out of range
+	if (encodingId < 0 || encodingId > 4 || lineEndingId < 0 || lineEndingId > 2)
+	{
+		return fail(ZError::InvalidParameter);
+	}
+
+	ZEncoding enc = static_cast<ZEncoding>(encodingId);
+	const char* separator = (lineEndingId == 0) ? "\r\n" : (lineEndingId == 1) ? "\n" : "\r";
+
+	// Assemble lines
+	std::string text;
+	for (size_t i = 0; i < lines.size(); ++i)
+	{
+		if (i > 0)
+		{
+			text += separator;
+		}
+
+		text += lines[i];
+	}
+
+	if (endsWithNewLine && !lines.empty()) // Adds blank line at the end of the file
+	{
+		text += separator;
+	}
+
+	// Convert to chosen encoding
+	std::string bytes;
+	switch (enc)
+	{
+		case ZEncoding::UTF8:
+			bytes = text;
+			break;
+
+		case ZEncoding::UTF8BOM:
+			bytes = "\xEF\xBB\xBF" + text;
+			break;
+
+		case ZEncoding::UTF16LE:
+		case ZEncoding::UTF16BE:
+		{
+			bool le = (enc == ZEncoding::UTF16LE);
+			bytes = le ? "\xFF\xFE" : "\xFE\xFF";
+			for (wchar_t c : DarkEdif::UTF8ToWide(text))
+			{
+				char hi = (char)((c >> 8) & 0xFF);
+				char lo = (char)(c & 0xFF);
+				bytes += le ? lo : hi;
+				bytes += le ? hi : lo;
+			}
+
+			break;
+		}
+
+		case ZEncoding::ANSI:
+		{
+			bool allValid = true;
+			bytes = DarkEdif::UTF8ToANSI(text, &allValid);
+			if (!allValid)
+			{
+				return fail(ZError::UnrepresentableChars);
+			}
+
+			break;
+		}
+	}
+
+	// Write
+	std::ofstream out(std::filesystem::u8path(target), std::ios::binary | std::ios::trunc);
+	if (!out)
+	{
+		return fail(ZError::CannotWrite);
+	}
+
+	out.write(bytes.data(), (std::streamsize)bytes.size());
+	out.close();
+	if (!out)
+	{
+		return fail(ZError::CannotWrite);
+	}
+
+	encoding = enc;
+	filepath = target;
+	return ZError::None;
+}
+
+// Saves the current text to its original filepath (If it has one)
+ZError ZLine::Save(int encodingId, int lineEndingId)
+{
+	return Write(filepath, encodingId, lineEndingId);
+}
+
+// Saves the current text to a new filepath
+ZError ZLine::SaveAs(const std::string& path, int encodingId, int lineEndingId)
+{
+	return Write(path, encodingId, lineEndingId);
 }

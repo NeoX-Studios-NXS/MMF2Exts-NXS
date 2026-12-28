@@ -12,12 +12,20 @@
 		"ActionMenu": [
 			[ "File",
 				[ 0, "Load text from file" ],
-				[ 1, "Load text from string"],
-				[ 2, "Close" ]
+				[ 1, "Load text from string" ],
+				[ 2, "Close" ],
+				[ 3, "Save" ],
+				[ 4, "Save As" ]
 			]
 		],
 		"ConditionMenu": [
-			[ 0, "On Error" ]
+			[ 0, "On Error" ],
+			[ "File",
+				[ 1, "Is text loaded?"],
+				[ 2, "On Text Load" ],
+				[ 3, "On Text Close" ],
+				[ 4, "On Save" ]
+			]
 		],
 		"ExpressionMenu": [
 			[ 0, "Last error message" ]
@@ -26,7 +34,7 @@
 			{
 				"Title": "Load text from file %0",
 				"Parameters": [
-					[ "String", "Filepath" ]
+					[ "String", "File path" ]
 				]
 			},
 			{
@@ -37,11 +45,42 @@
 			},
 			{
 				"Title": "Close"
+			},
+			{
+				"Title": "Save with encoding %0, and line ending %1",
+				"Parameters": [
+					[ "Integer", "Encoding (0 for UTF8, 1 for UTF8BOM, 2 for UTF16LE, 3 for UTF16BE and 4 for ANSI)" ],
+					[ "Integer", "Line ending style (0 for CRLF, 1 for LF and 2 for CR)" ]
+				]
+			},
+			{
+				"Title": "Save as %0, with encoding %1 and line ending %2",
+				"Parameters": [
+					[ "String", "File path" ],
+					[ "Integer", "Encoding (0 for UTF8, 1 for UTF8BOM, 2 for UTF16LE, 3 for UTF16BE and 4 for ANSI)" ],
+					[ "Integer", "Line ending style (0 for CRLF, 1 for LF and 2 for CR)" ]
+				]
 			}
 		],
 		"Conditions": [
 			{
 				"Title": "%o : On Error",
+				"Triggered": true
+			},
+			{
+				"Title": "%o : Text is Loaded",
+				"Triggered": false
+			},
+			{
+				"Title": "%o : On Text Load",
+				"Triggered": true
+			},
+			{
+				"Title":"%o : On Text Close",
+				"Triggered": true
+			},
+			{
+				"Title":"%o : On Save",
 				"Triggered": true
 			}
 		],

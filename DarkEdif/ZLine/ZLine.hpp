@@ -10,7 +10,10 @@ enum class ZError
 	CannotOpen,
 	InvalidEncoding,
 	OutOfMemory,
-	NoFileLoaded
+	NoFileLoaded,
+	InvalidParameter,
+	CannotWrite,
+	UnrepresentableChars
 };
 
 enum class ZEncoding
@@ -22,6 +25,13 @@ enum class ZEncoding
 	ANSI
 };
 
+enum class ZEnding
+{
+	CRLF,
+	LF,
+	CR
+};
+
 class ZLine
 {
 public:
@@ -30,6 +40,10 @@ public:
 	ZError LoadTextFromString(const std::string& text);
 
 	ZError Close();
+
+	ZError Save(int encodingID, int endingID);
+
+	ZError SaveAs(const std::string& target, int encodingID, int endingID);
 
 	bool IsOpen()
 	{
@@ -57,8 +71,12 @@ public:
 	}
 
 private:
+	ZError Write(const std::string& target, int encodingId, int lineEndingId);
+
 	std::vector<std::string> lines;
 	ZEncoding encoding = ZEncoding::UTF8;
 	ZError lastError = ZError::None;
 	bool open = false;
+	std::string filepath;
+	bool endsWithNewLine = false;
 };

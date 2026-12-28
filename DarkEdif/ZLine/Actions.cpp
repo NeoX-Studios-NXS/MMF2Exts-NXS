@@ -4,11 +4,11 @@ void Extension::LoadTextFromFile(const TCHAR* path)
 {
 	if (zline.LoadTextFromFile(DarkEdif::TStringToUTF8(path)) == ZError::None)
 	{
-		// Runtime.GenerateEvent(2);
+		Runtime.GenerateEvent(2); // OnTextLoad()
 	}
 	else
 	{
-		Runtime.GenerateEvent(0);
+		Runtime.GenerateEvent(0); // OnError()
 	}
 }
 
@@ -16,11 +16,7 @@ void Extension::LoadTextFromString(const TCHAR* text)
 {
 	if (zline.LoadTextFromString(DarkEdif::TStringToUTF8(text)) == ZError::None)
 	{
-		// Runtime.GenerateEvent(2);
-	}
-	else
-	{
-		Runtime.GenerateEvent(0); // Should never happen
+		Runtime.GenerateEvent(2);
 	}
 }
 
@@ -28,7 +24,31 @@ void Extension::Close()
 {
 	if (zline.Close() == ZError::None)
 	{
-		// Runtime.GenerateEvent(3);
+		Runtime.GenerateEvent(3); // OnTextClose()
+	}
+	else
+	{
+		Runtime.GenerateEvent(0);
+	}
+}
+
+void Extension::Save(int encodingId, int lineEndingId)
+{
+	if (zline.Save(encodingId, lineEndingId) == ZError::None)
+	{
+		Runtime.GenerateEvent(4); // OnSave()
+	}
+	else
+	{
+		Runtime.GenerateEvent(0);
+	}
+}
+
+void Extension::SaveAs(const TCHAR* path, int encodingId, int lineEndingId)
+{
+	if (zline.SaveAs(DarkEdif::TStringToUTF8(path), encodingId, lineEndingId) == ZError::None)
+	{
+		Runtime.GenerateEvent(4);
 	}
 	else
 	{

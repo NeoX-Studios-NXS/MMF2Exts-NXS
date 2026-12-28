@@ -74,9 +74,15 @@ public:
 	void LoadTextFromFile(const TCHAR* path);
 	void LoadTextFromString(const TCHAR* text);
 	void Close();
+	void Save(int encodingId, int lineEndingId);
+	void SaveAs(const TCHAR* path, int encodingId, int lineEndingId);
 
 	// Conditions
 	bool OnError();
+	bool IsTextLoaded();
+	bool OnTextLoad();
+	bool OnTextClose();
+	bool OnSave();
 
 	// Expressions
 	const TCHAR* ErrorMessage();

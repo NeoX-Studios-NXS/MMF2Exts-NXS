@@ -22,6 +22,15 @@ const TCHAR* Extension::ErrorMessage()
 		case ZError::NoFileLoaded:
 			return Runtime.CopyString(_T("No file or string has been loaded"));
 
+		case ZError::InvalidParameter:
+			return Runtime.CopyString(_T("One or more parameters is out of bounds or invalid"));
+
+		case ZError::CannotWrite:
+			return Runtime.CopyString(_T("Could not write file to provided location"));
+
+		case ZError::UnrepresentableChars:
+			return Runtime.CopyString(_T("Current text contains characters unsupported by the chosen encoding"));
+
 		default:
 			return Runtime.CopyString(_T(""));
 	}
