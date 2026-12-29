@@ -39,6 +39,9 @@ Extension::Extension(const EDITDATA* const edPtr, void* const objCExtPtr, const 
 	LinkCondition(2, OnTextLoad);
 	LinkCondition(3, OnTextClose);
 	LinkCondition(4, OnSave);
+	LinkCondition(5, DoesCurrentLineContain);
+	LinkCondition(6, DoesSpecificLineContain);
+	LinkCondition(7, OnSearchSuccess)
 
 	LinkExpression(0, ErrorMessage);
 	LinkExpression(1, LoadTextFromFileExp);

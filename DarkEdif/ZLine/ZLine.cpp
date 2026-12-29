@@ -5,7 +5,7 @@
 #include <fstream>
 #include <sstream>
 
-// Disclaimer: A lot of this code came from online sources. As I suck at C++
+// Disclaimer: A lot of this code (Namely reading, saving & encoding) came from online sources. As I suck at C++
 
 static constexpr uintmax_t maxFileBytes = 256u * 1024 * 1024;
 
@@ -644,5 +644,39 @@ ZError ZLine::SearchLines(int mode)
 	}
 
 	searchResults = static_cast<int>(search.size());
+	return ZError::None;
+}
+
+// Checks a specific line for a phrase
+ZError ZLine::DoesLineContain(int index, const std::string& phrase, bool& out)
+{
+	// Fallback in case of an error
+	auto fail = [&](ZError err)
+	{
+		lastError = err;
+		return err;
+	};
+
+	out = false;
+
+	// Something has to be loaded
+	if (!open)
+	{
+		return fail(ZError::NoFileLoaded);
+	}
+
+	// Index cannot be out of bounds
+	if (index < 0 || static_cast<size_t>(index) >= lines.size())
+	{
+		return fail(ZError::IndexOutOfBounds);
+	}
+
+	// There has to be something to search for
+	if (phrase.empty())
+	{
+		return fail(ZError::EmptySearch);
+	}
+
+	out = lines[index].find(phrase) != std::string::npos;
 	return ZError::None;
 }

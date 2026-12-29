@@ -88,6 +88,9 @@ public:
 	bool OnTextLoad();
 	bool OnTextClose();
 	bool OnSave();
+	bool DoesCurrentLineContain(const TCHAR* text);
+	bool DoesSpecificLineContain(int index, const TCHAR* text);
+	bool OnSearchSuccess();
 
 	// Expressions
 	const TCHAR* ErrorMessage();

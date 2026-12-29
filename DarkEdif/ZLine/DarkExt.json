@@ -36,7 +36,8 @@
 			[ "Lines",
 				[ 5, "Does Current Line Contain?" ],
 				[ 6, "Does Specific Line Contain?" ]
-			]
+			],
+			[ 7, "On Search Success" ]
 		],
 		"ExpressionMenu": [
 			[ 0, "Last error message" ],
@@ -102,9 +103,9 @@
 				"Title": "Last line"
 			},
 			{
-				"Title": "Search lines for %0",
+				"Title": "Search lines in filter mode %0",
 				"Parameters": [
-					[ "String", "Phrase" ]
+					[ "Integer", "Filter mode (0 for all filters apply, and 1 for any filter applies)" ]
 				]
 			}
 		],
@@ -127,6 +128,25 @@
 			},
 			{
 				"Title":"%o : On Save",
+				"Triggered": true
+			},
+			{
+				"Title": "%o : Current line contains %0",
+				"Triggered": false,
+				"Parameters": [
+					[ "String", "Text" ]
+				]
+			},
+			{
+				"Title":"%o : Line %0 contains %1",
+				"Triggered": false,
+				"Parameters": [
+					[ "Integer", "Line index" ],
+					[ "String", "Text" ]
+				]
+			},
+			{
+				"Title":"%o : On Search Success",
 				"Triggered": true
 			}
 		],

@@ -40,6 +40,9 @@ const TCHAR* Extension::ErrorMessage()
 		case ZError::NoFilters:
 			return Runtime.CopyString(_T("You need filters to search"));
 
+		case ZError::EmptySearch:
+			return Runtime.CopyString(_T("Search query cannot be empty"));
+
 		default:
 			return Runtime.CopyString(_T(""));
 	}

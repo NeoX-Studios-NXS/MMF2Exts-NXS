@@ -16,7 +16,8 @@ enum class ZError
 	UnrepresentableChars,
 	CursorPosOutOfBounds,
 	IndexOutOfBounds,
-	NoFilters
+	NoFilters,
+	EmptySearch
 };
 
 enum class ZEncoding
@@ -64,6 +65,8 @@ public:
 
 	ZError SearchLines(int mode);
 
+	ZError DoesLineContain(int index, const std::string& phrase, bool& out);
+
 	ZError LastError()
 	{
 		return lastError;
@@ -78,6 +81,8 @@ public:
 	{
 		return open;
 	}
+
+
 
 	size_t LineCount()
 	{

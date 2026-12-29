@@ -96,8 +96,7 @@ void Extension::SearchLines(int mode)
 {
 	if (zline.SearchLines(mode) == ZError::None)
 	{
-		// Runtime.GenerateEvent(7); // OnSearchSuccess()
-		// TODO: Add line conditions
+		Runtime.GenerateEvent(7); // OnSearchSuccess()
 	}
 	else
 	{
