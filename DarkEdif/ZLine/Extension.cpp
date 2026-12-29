@@ -32,6 +32,7 @@ Extension::Extension(const EDITDATA* const edPtr, void* const objCExtPtr, const 
 	LinkAction(6, PreviousLine);
 	LinkAction(7, FirstLine);
 	LinkAction(8, LastLine);
+	LinkAction(9, SearchLines);
 
 	LinkCondition(0, OnError);
 	LinkCondition(1, IsTextLoaded);

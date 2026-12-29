@@ -37,6 +37,9 @@ const TCHAR* Extension::ErrorMessage()
 		case ZError::IndexOutOfBounds:
 			return Runtime.CopyString(_T("Provided index is out of bounds"));
 
+		case ZError::NoFilters:
+			return Runtime.CopyString(_T("You need filters to search"));
+
 		default:
 			return Runtime.CopyString(_T(""));
 	}

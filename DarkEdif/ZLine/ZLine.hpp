@@ -15,7 +15,8 @@ enum class ZError
 	CannotWrite,
 	UnrepresentableChars,
 	CursorPosOutOfBounds,
-	IndexOutOfBounds
+	IndexOutOfBounds,
+	NoFilters
 };
 
 enum class ZEncoding
@@ -61,6 +62,8 @@ public:
 
 	ZError GetCharCount(int index, int& out);
 
+	ZError SearchLines(int mode);
+
 	ZError LastError()
 	{
 		return lastError;
@@ -86,12 +89,19 @@ public:
 		return currentLine;
 	}
 
+	size_t SearchResults()
+	{
+		return searchResults;
+	}
+
 private:
 	ZError lastError = ZError::None;
 	ZError Write(const std::string& target, int encodingId, int lineEndingId);
 	ZEncoding encoding = ZEncoding::UTF8;
 
 	std::vector<std::string> lines;
+	std::vector<std::size_t> search;
+	std::vector<std::string> filters;
 	std::string filepath;
 
 	bool open = false;
@@ -99,4 +109,5 @@ private:
 
 	size_t defaultCursorPos = 0;
 	size_t currentLine = defaultCursorPos;
+	size_t searchResults = 0;
 };

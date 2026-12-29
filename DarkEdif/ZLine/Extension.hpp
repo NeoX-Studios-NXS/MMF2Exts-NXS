@@ -80,6 +80,7 @@ public:
 	void PreviousLine();
 	void FirstLine();
 	void LastLine();
+	void SearchLines(int mode);
 
 	// Conditions
 	bool OnError();

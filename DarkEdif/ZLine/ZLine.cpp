@@ -583,3 +583,66 @@ ZError ZLine::GetCharCount(int index, int& out)
 
 	return ZError::None;
 }
+
+// Attempts to search the current text for a specific phrase. Mode 0 is all filters apply. Mode 1 is any one apply
+ZError ZLine::SearchLines(int mode)
+{
+	// Fallback in case of an error
+	auto fail = [&](ZError err)
+	{
+		lastError = err;
+		return err;
+	};
+
+	search.clear();
+	searchResults = 0;
+
+	// Something has to be loaded
+	if (!open)
+	{
+		return fail(ZError::NoFileLoaded);
+	}
+
+	// Mode cannot be out of bounds
+	if (mode < 0 || mode > 1)
+	{
+		return fail(ZError::InvalidParameter);
+	}
+
+	// There has to be something to search for
+	if (filters.empty())
+	{
+		return fail(ZError::NoFilters);
+	}
+
+	// Stops at the first filter that decides the line
+	auto lineMatches = [&](const std::string& line)
+	{
+		for (const std::string& filter : filters)
+		{
+			bool found = line.find(filter) != std::string::npos;
+			if (mode == 1 && found)
+			{
+				return true;
+			}
+
+			if (mode == 0 && !found)
+			{
+				return false;
+			}
+		}
+
+		return mode == 0;
+	};
+
+	for (size_t i = 0; i < lines.size(); ++i)
+	{
+		if (lineMatches(lines[i]))
+		{
+			search.push_back(i);
+		}
+	}
+
+	searchResults = static_cast<int>(search.size());
+	return ZError::None;
+}
