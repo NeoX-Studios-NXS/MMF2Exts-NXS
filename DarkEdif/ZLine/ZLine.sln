@@ -108,10 +108,10 @@ Global
 		SolutionGuid = {60C580F9-B643-4ECB-A6E3-525B4984B596}
 	EndGlobalSection
 	GlobalSection(SharedMSBuildProjectFiles) = preSolution
-		ZLine.Shared.vcxitems*{215ec798-f230-4834-8046-7e2f38d2b760}*SharedItemsImports = 4
-		ZLine.Shared.vcxitems*{d3ca4156-f86e-43cb-b6ee-bec1dcd64cce}*SharedItemsImports = 9
 		ZLine.Shared.vcxitems*{215ec798-f230-4834-8046-7e2f38d2b760}*SharedItemImports = 4
 		ZLine.Shared.vcxitems*{d3ca4156-f86e-43cb-b6ee-bec1dcd64cce}*SharedItemImports = 9
 		ZLine.Shared.vcxitems*{f7003517-c0b6-4d81-a74e-a25d7e551c1c}*SharedItemImports = 4
+		ZLine.Shared.vcxitems*{215ec798-f230-4834-8046-7e2f38d2b760}*SharedItemsImports = 4
+		ZLine.Shared.vcxitems*{d3ca4156-f86e-43cb-b6ee-bec1dcd64cce}*SharedItemsImports = 9
 	EndGlobalSection
 EndGlobal

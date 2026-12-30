@@ -33,6 +33,7 @@ Extension::Extension(const EDITDATA* const edPtr, void* const objCExtPtr, const 
 	LinkAction(7, FirstLine);
 	LinkAction(8, LastLine);
 	LinkAction(9, SearchLines);
+	LinkAction(10, GoToLine)
 
 	LinkCondition(0, OnError);
 	LinkCondition(1, IsTextLoaded);
@@ -57,6 +58,9 @@ Extension::Extension(const EDITDATA* const edPtr, void* const objCExtPtr, const 
 	LinkExpression(11, NumCharsInLine);
 	LinkExpression(12, NumLines);
 	LinkExpression(13, LineAtIndex);
+	LinkExpression(14, NumFilters);
+	LinkExpression(15, NumSearchResults);
+	LinkExpression(16, SearchResultAtIndex);
 
 	/*
 		This is where you'd do anything you'd do in CreateRunObject in the original SDK

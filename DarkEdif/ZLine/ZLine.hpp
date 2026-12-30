@@ -67,6 +67,8 @@ public:
 
 	ZError DoesLineContain(int index, const std::string& phrase, bool& out);
 
+	ZError GoToLine(int index);
+
 	ZError LastError()
 	{
 		return lastError;
@@ -82,8 +84,6 @@ public:
 		return open;
 	}
 
-
-
 	size_t LineCount()
 	{
 		return lines.size();
@@ -96,7 +96,12 @@ public:
 
 	size_t SearchResults()
 	{
-		return searchResults;
+		return search.size();
+	}
+
+	size_t Filters()
+	{
+		return filters.size();
 	}
 
 private:
@@ -114,5 +119,4 @@ private:
 
 	size_t defaultCursorPos = 0;
 	size_t currentLine = defaultCursorPos;
-	size_t searchResults = 0;
 };

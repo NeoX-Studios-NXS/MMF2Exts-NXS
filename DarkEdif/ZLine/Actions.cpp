@@ -103,3 +103,11 @@ void Extension::SearchLines(int mode)
 		Runtime.GenerateEvent(0);
 	}
 }
+
+void Extension::GoToLine(int index)
+{
+	if (zline.GoToLine(index) != ZError::None)
+	{
+		Runtime.GenerateEvent(0);
+	}
+}

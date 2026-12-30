@@ -81,6 +81,7 @@ public:
 	void FirstLine();
 	void LastLine();
 	void SearchLines(int mode);
+	void GoToLine(int index);
 
 	// Conditions
 	bool OnError();
@@ -107,6 +108,9 @@ public:
 	int NumCharsInLine(int index);
 	int NumLines();
 	const TCHAR* LineAtIndex(int index);
+	int NumFilters();
+	int NumSearchResults();
+	const TCHAR* SearchResultAtIndex(int index);
 
 	// Runs every tick of Fusion's runtime, can be toggled off and back on
 	REFLAG Handle();

@@ -22,7 +22,8 @@
 				[ 6, "Previous line" ],
 				[ 7, "First line" ],
 				[ 8, "Last line" ],
-				[ 9, "Search lines" ]
+				[ 9, "Search lines" ],
+				[ 10, "Go to line" ]
 			]
 		],
 		"ConditionMenu": [
@@ -40,7 +41,7 @@
 			[ 7, "On Search Success" ]
 		],
 		"ExpressionMenu": [
-			[ 0, "Last error message" ],
+			[ 0, "Error message" ],
 			[ "File",
 				[ 1, "Load text from file" ],
 				[ 2, "Load text from string" ],
@@ -57,6 +58,11 @@
 				[ 11, "Number of characters in line" ],
 				[ 12, "Number of lines" ],
 				[ 13, "Line at index" ]
+			],
+			[ "Search",
+				[ 14, "Number of filters" ],
+				[ 15, "Number of search results" ],
+				[ 16, "Search result at index" ]
 			]
 		],
 		"Actions": [
@@ -106,6 +112,12 @@
 				"Title": "Search lines in filter mode %0",
 				"Parameters": [
 					[ "Integer", "Filter mode (0 for all filters apply, and 1 for any filter applies)" ]
+				]
+			},
+			{
+				"Title": "Go to line %0",
+				"Parameters": [
+					[ "Integer", "Line index" ]
 				]
 			}
 		],
@@ -229,6 +241,21 @@
 				"Returns": "String",
 				"Parameters": [
 					[ "Integer", "Line index" ]
+				]
+			},
+			{
+				"Title": "NumFilters(",
+				"Returns": "Integer"
+			},
+			{
+				"Title": "NumSearchResults(",
+				"Returns": "Integer"
+			},
+			{
+				"Title": "SearchResultAtIndex$(",
+				"Returns": "String",
+				"Parameters": [
+					[ "Integer", "Search index" ]
 				]
 			}
 		]

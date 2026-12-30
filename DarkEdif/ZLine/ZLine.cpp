@@ -595,7 +595,6 @@ ZError ZLine::SearchLines(int mode)
 	};
 
 	search.clear();
-	searchResults = 0;
 
 	// Something has to be loaded
 	if (!open)
@@ -643,7 +642,6 @@ ZError ZLine::SearchLines(int mode)
 		}
 	}
 
-	searchResults = static_cast<int>(search.size());
 	return ZError::None;
 }
 
@@ -678,5 +676,31 @@ ZError ZLine::DoesLineContain(int index, const std::string& phrase, bool& out)
 	}
 
 	out = lines[index].find(phrase) != std::string::npos;
+	return ZError::None;
+}
+
+// Moves the cursor to a specific line
+ZError ZLine::GoToLine(int index)
+{
+	// Fallback in case of an error
+	auto fail = [&](ZError err)
+	{
+		lastError = err;
+		return err;
+	};
+
+	// Something has to be loaded
+	if (!open)
+	{
+		return fail(ZError::NoFileLoaded);
+	}
+
+	// Index cannot be out of bounds
+	if (index < 0 || static_cast<size_t>(index) >= lines.size())
+	{
+		return fail(ZError::IndexOutOfBounds);
+	}
+
+	currentLine = index;
 	return ZError::None;
 }
