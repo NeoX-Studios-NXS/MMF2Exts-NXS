@@ -82,6 +82,9 @@ public:
 	void LastLine();
 	void SearchLines(int mode);
 	void GoToLine(int index);
+	void AddFilter(const TCHAR* filter);
+	void RemoveFilter(const TCHAR* filter);
+	void ClearFilters();
 
 	// Conditions
 	bool OnError();

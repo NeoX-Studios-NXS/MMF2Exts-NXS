@@ -111,3 +111,24 @@ void Extension::GoToLine(int index)
 		Runtime.GenerateEvent(0);
 	}
 }
+
+void Extension::AddFilter(const TCHAR* filter)
+{
+	if (zline.AddFilter(DarkEdif::TStringToUTF8(filter)) != ZError::None)
+	{
+		Runtime.GenerateEvent(0);
+	}
+}
+
+void Extension::RemoveFilter(const TCHAR* filter)
+{
+	if (zline.RemoveFilter(DarkEdif::TStringToUTF8(filter)) != ZError::None)
+	{
+		Runtime.GenerateEvent(0);
+	}
+}
+
+void Extension::ClearFilters()
+{
+	std::vector<std::string>().swap(zline.filters);
+}

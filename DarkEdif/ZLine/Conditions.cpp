@@ -2,12 +2,12 @@
 
 bool Extension::OnError()
 {
-	return zline.LastError() != ZError::None;
+	return zline.lastError != ZError::None;
 }
 
 bool Extension::IsTextLoaded()
 {
-	return zline.IsOpen();
+	return zline.open;
 }
 
 bool Extension::OnTextLoad()
@@ -28,7 +28,7 @@ bool Extension::OnSave()
 bool Extension::DoesCurrentLineContain(const TCHAR* text)
 {
 	bool result = false;
-	if (zline.DoesLineContain((int)zline.CurrentLine(), DarkEdif::TStringToUTF8(text), result) == ZError::None)
+	if (zline.DoesLineContain((int)zline.currentLine, DarkEdif::TStringToUTF8(text), result) == ZError::None)
 	{
 		return result;
 	}

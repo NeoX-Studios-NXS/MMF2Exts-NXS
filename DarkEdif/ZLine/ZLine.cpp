@@ -209,7 +209,7 @@ ZError ZLine::LoadTextFromFile(const std::string& path)
 	}
 
 	lines = std::move(newLines);
-	encoding = enc;
+	std::vector<std::string>().swap(search);
 	filepath = path;
 	endsWithNewLine = !text.empty() && text.back() == '\n';
 	currentLine = defaultCursorPos;
@@ -236,7 +236,7 @@ ZError ZLine::LoadTextFromString(const std::string& text)
 	}
 
 	lines = std::move(newLines);
-	encoding = ZEncoding::UTF8;
+	std::vector<std::string>().swap(search);
 	filepath.clear();
 	endsWithNewLine = !text.empty() && text.back() == '\n';
 	currentLine = defaultCursorPos;
@@ -255,14 +255,14 @@ ZError ZLine::Close()
 	};
 
 	// Something has to be loaded
-	if (!open)
+	if (open == false)
 	{
 		return fail(ZError::NoFileLoaded);
 	}
 
 	// Clear() keeps memory allocated. Swapping with am empty vector frees it (According to Google at least)
 	std::vector<std::string>().swap(lines);
-	encoding = ZEncoding::UTF8;
+	std::vector<std::string>().swap(search);
 	open = false;
 	return ZError::None;
 }
@@ -278,7 +278,7 @@ ZError ZLine::Write(const std::string& target, int encodingId, int lineEndingId)
 	};
 
 	// Something has to be loaded
-	if (!open)
+	if (open == false)
 	{
 		return fail(ZError::NoFileLoaded);
 	}
@@ -370,7 +370,6 @@ ZError ZLine::Write(const std::string& target, int encodingId, int lineEndingId)
 		return fail(ZError::CannotWrite);
 	}
 
-	encoding = enc;
 	filepath = target;
 	return ZError::None;
 }
@@ -398,7 +397,7 @@ ZError ZLine::NextLine()
 	};
 
 	// Something has to be loaded
-	if (!open)
+	if (open == false)
 	{
 		return fail(ZError::NoFileLoaded);
 	}
@@ -424,7 +423,7 @@ ZError ZLine::PreviousLine()
 	};
 
 	// Something has to be loaded
-	if (!open)
+	if (open == false)
 	{
 		return fail(ZError::NoFileLoaded);
 	}
@@ -450,7 +449,7 @@ ZError ZLine::FirstLine()
 	};
 
 	// Something has to be loaded
-	if (!open)
+	if (open == false)
 	{
 		return fail(ZError::NoFileLoaded);
 	}
@@ -470,7 +469,7 @@ ZError ZLine::LastLine()
 	};
 
 	// Something has to be loaded
-	if (!open)
+	if (open == false)
 	{
 		return fail(ZError::NoFileLoaded);
 	}
@@ -492,7 +491,7 @@ ZError ZLine::GetLineText(int index, std::string& out)
 	out.clear();
 
 	// Something has to be loaded
-	if (!open)
+	if (open == false)
 	{
 		return fail(ZError::NoFileLoaded);
 	}
@@ -520,7 +519,7 @@ ZError ZLine::GetWordCount(int index, int& out)
 	out = 0;
 
 	// Something has to be loaded
-	if (!open)
+	if (open == false)
 	{
 		return fail(ZError::NoFileLoaded);
 	}
@@ -562,7 +561,7 @@ ZError ZLine::GetCharCount(int index, int& out)
 	out = 0;
 
 	// Something has to be loaded
-	if (!open)
+	if (open == false)
 	{
 		return fail(ZError::NoFileLoaded);
 	}
@@ -597,7 +596,7 @@ ZError ZLine::SearchLines(int mode)
 	search.clear();
 
 	// Something has to be loaded
-	if (!open)
+	if (open == false)
 	{
 		return fail(ZError::NoFileLoaded);
 	}
@@ -638,7 +637,7 @@ ZError ZLine::SearchLines(int mode)
 	{
 		if (lineMatches(lines[i]))
 		{
-			search.push_back(i);
+			search.push_back(lines[i]);
 		}
 	}
 
@@ -658,7 +657,7 @@ ZError ZLine::DoesLineContain(int index, const std::string& phrase, bool& out)
 	out = false;
 
 	// Something has to be loaded
-	if (!open)
+	if (open == false)
 	{
 		return fail(ZError::NoFileLoaded);
 	}
@@ -690,7 +689,7 @@ ZError ZLine::GoToLine(int index)
 	};
 
 	// Something has to be loaded
-	if (!open)
+	if (open == false)
 	{
 		return fail(ZError::NoFileLoaded);
 	}
@@ -702,5 +701,195 @@ ZError ZLine::GoToLine(int index)
 	}
 
 	currentLine = index;
+	return ZError::None;
+}
+
+// Attempts to retrieve the text of a specified search result
+ZError ZLine::GetSearchText(int index, std::string& out)
+{
+	// Fallback in case of an error
+	auto fail = [&](ZError err)
+	{
+		lastError = err;
+		return err;
+	};
+
+	out.clear();
+
+	// Something has to be loaded
+	if (open == false)
+	{
+		return fail(ZError::NoFileLoaded);
+	}
+
+	// Searches have to exist
+	if (search.size() == 0)
+	{
+		return fail(ZError::NoSearch);
+	}
+
+	// Index cannot be out of bounds
+	if (index < 0 || static_cast<size_t>(index) >= search.size())
+	{
+		return fail(ZError::IndexOutOfBounds);
+	}
+
+	out = search[index];
+	return ZError::None;
+}
+
+// Attempts to retrieve the current line number (Only need this and the next few because I forgot error handling is a real thing)
+ZError ZLine::GetLineNum(int& out)
+{
+	// Fallback in case of an error
+	auto fail = [&](ZError err)
+	{
+		lastError = err;
+		return err;
+	};
+
+	out = 0;
+
+	// Something has to be loaded
+	if (open == false)
+	{
+		return fail(ZError::NoFileLoaded);
+	}
+
+	out = (int)currentLine;
+	return ZError::None;
+}
+
+// Attempts to retrieve the number of lines
+ZError ZLine::GetNumLines(int& out)
+{
+	// Fallback in case of an error
+	auto fail = [&](ZError err)
+	{
+		lastError = err;
+		return err;
+	};
+
+	out = 0;
+
+	// Something has to be loaded
+	if (open == false)
+	{
+		return fail(ZError::NoFileLoaded);
+	}
+
+	out = lines.size();
+	return ZError::None;
+}
+
+// Attempts to retrieve the number of search filters
+ZError ZLine::GetNumFilters(int& out)
+{
+	// Fallback in case of an error
+	auto fail = [&](ZError err)
+	{
+		lastError = err;
+		return err;
+	};
+
+	out = 0;
+
+	// Something has to be loaded
+	if (open == false)
+	{
+		return fail(ZError::NoFileLoaded);
+	}
+
+	// Filters have to exist
+	if (filters.size() == 0)
+	{
+		return fail(ZError::NoFilters);
+	}
+
+	out = filters.size();
+	return ZError::None;
+}
+
+// Attempts to retrieve the number of search results
+ZError ZLine::GetNumSearchResults(int& out)
+{
+	// Fallback in case of an error
+	auto fail = [&](ZError err)
+	{
+		lastError = err;
+		return err;
+	};
+
+	out = 0;
+
+	// Something has to be loaded
+	if (open == false)
+	{
+		return fail(ZError::NoFileLoaded);
+	}
+
+	// Searches have to exist
+	if (search.size() == 0)
+	{
+		return fail(ZError::NoSearch);
+	}
+
+	out = search.size();
+	return ZError::None;
+}
+
+// Attempts to add a filter
+ZError ZLine::AddFilter(const std::string& filter)
+{
+	// Fallback in case of an error
+	auto fail = [&](ZError err)
+	{
+		lastError = err;
+		return err;
+	};
+
+	lastError = ZError::None;
+
+	// Filter cannot be empty
+	if (filter.empty())
+	{
+		return fail(ZError::EmptyFilter);
+	}
+
+	// Filter can only exist once
+	if (std::find(filters.begin(), filters.end(), filter) != filters.end())
+	{
+		return fail(ZError::FilterExists);
+	}
+
+	filters.push_back(filter);
+	return ZError::None;
+}
+
+// Attempts to remove a filter
+ZError ZLine::RemoveFilter(const std::string& filter)
+{
+	// Fallback in case of an error
+	auto fail = [&](ZError err)
+	{
+		lastError = err;
+		return err;
+	};
+
+	// Filter cannot be empty
+	if (filter.empty())
+	{
+		return fail(ZError::EmptyFilter);
+	}
+
+	// Moves the matches to the end, then erases them, keeping the order of the rest
+	auto newEnd = std::remove_if(filters.begin(), filters.end(), [&](const std::string& existing) { return existing == filter;});
+
+	if (newEnd == filters.end())
+	{
+		return fail(ZError::FilterNotFound);
+	}
+
+	filters.erase(newEnd, filters.end());
 	return ZError::None;
 }

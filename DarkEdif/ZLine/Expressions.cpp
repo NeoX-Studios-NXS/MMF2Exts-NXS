@@ -2,7 +2,7 @@
 
 const TCHAR* Extension::ErrorMessage()
 {
-	switch (zline.LastError())
+	switch (zline.lastError)
 	{
 		case ZError::NoPath:
 			return Runtime.CopyString(_T("No filepath provided"));
@@ -38,10 +38,22 @@ const TCHAR* Extension::ErrorMessage()
 			return Runtime.CopyString(_T("Provided index is out of bounds"));
 
 		case ZError::NoFilters:
-			return Runtime.CopyString(_T("You need filters to search"));
+			return Runtime.CopyString(_T("No search filters have been set"));
 
 		case ZError::EmptySearch:
 			return Runtime.CopyString(_T("Search query cannot be empty"));
+
+		case ZError::NoSearch:
+			return Runtime.CopyString(_T("List 'search results' is empty"));
+
+		case ZError::FilterNotFound:
+			return Runtime.CopyString(_T("Provided filter was not detected"));
+
+		case ZError::EmptyFilter:
+			return Runtime.CopyString(_T("Filter cannot be empty"));
+
+		case ZError::FilterExists:
+			return Runtime.CopyString(_T("Filter already exists"));
 
 		default:
 			return Runtime.CopyString(_T(""));
@@ -121,51 +133,154 @@ const TCHAR* Extension::SaveAsExp(const TCHAR* path, int encodingId, int lineEnd
 const TCHAR* Extension::CurrentLine()
 {
 	std::string text;
-	zline.GetLineText((int)zline.CurrentLine(), text);
-	return Runtime.CopyString(DarkEdif::UTF8ToTString(text).c_str());
+	if (zline.GetLineText((int)zline.currentLine, text) == ZError::None)
+	{
+		return Runtime.CopyString(DarkEdif::UTF8ToTString(text).c_str());
+	}
+	else
+	{
+		Runtime.GenerateEvent(0);
+		return Runtime.CopyString(_T(""));
+	}
+
 }
 
 int Extension::CurrentLineNum()
 {
-	return (int)zline.CurrentLine();
+	int num = 0;
+	if (zline.GetLineNum(num) == ZError::None)
+	{
+		return num;
+	}
+	else
+	{
+		Runtime.GenerateEvent(0);
+		return 0;
+	}
 }
 
 int Extension::NumWords()
 {
 	int count = 0;
-	zline.GetWordCount((int)zline.CurrentLine(), count);
-	return count;
+	if (zline.GetWordCount((int)zline.currentLine, count) == ZError::None)
+	{
+		return count;
+	}
+	else
+	{
+		Runtime.GenerateEvent(0);
+		return 0;
+	}
 }
 
 int Extension::NumWordsInLine(int index)
 {
 	int count = 0;
-	zline.GetWordCount(index, count);
-	return count;
+	if (zline.GetWordCount(index, count) == ZError::None)
+	{
+		return count;
+	}
+	else
+	{
+		Runtime.GenerateEvent(0);
+		return 0;
+	}
 }
 
 int Extension::NumChars()
 {
 	int count = 0;
-	zline.GetCharCount((int)zline.CurrentLine(), count);
-	return count;
+	if (zline.GetCharCount((int)zline.currentLine, count) == ZError::None)
+	{
+		return count;
+	}
+	else
+	{
+		Runtime.GenerateEvent(0);
+		return 0;
+	}
 }
 
 int Extension::NumCharsInLine(int index)
 {
 	int count = 0;
-	zline.GetCharCount(index, count);
-	return count;
+	if (zline.GetCharCount(index, count) == ZError::None)
+	{
+		return count;
+	}
+	else
+	{
+		Runtime.GenerateEvent(0);
+		return 0;
+	}
 }
 
 int Extension::NumLines()
 {
-	return zline.LineCount();
+	int num = 0;
+	if (zline.GetNumLines(num) == ZError::None)
+	{
+		return num;
+	}
+	else
+	{
+		Runtime.GenerateEvent(0);
+		return 0;
+	}
 }
 
 const TCHAR* Extension::LineAtIndex(int index)
 {
 	std::string text;
-	zline.GetLineText(index, text);
-	return Runtime.CopyString(DarkEdif::UTF8ToTString(text).c_str());
+	if (zline.GetLineText(index, text) == ZError::None)
+	{
+		return Runtime.CopyString(DarkEdif::UTF8ToTString(text).c_str());
+	}
+	else
+	{
+		Runtime.GenerateEvent(0);
+		return Runtime.CopyString(_T(""));
+	}
+}
+
+int Extension::NumFilters()
+{
+	int num = 0;
+	if (zline.GetNumFilters(num) == ZError::None)
+	{
+		return num;
+	}
+	else
+	{
+		Runtime.GenerateEvent(0);
+		return 0;
+	}
+}
+
+int Extension::NumSearchResults()
+{
+	int num = 0;
+	if (zline.GetNumSearchResults(num) == ZError::None)
+	{
+		return num;
+	}
+	else
+	{
+		Runtime.GenerateEvent(0);
+		return 0;
+	}
+}
+
+const TCHAR* Extension::SearchResultAtIndex(int index)
+{
+	std::string text;
+	if (zline.GetSearchText(index, text) == ZError::None)
+	{
+		return Runtime.CopyString((DarkEdif::UTF8ToTString(text).c_str()));
+	}
+	else
+	{
+		Runtime.GenerateEvent(0);
+		return Runtime.CopyString(_T(""));
+	}
 }

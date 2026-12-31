@@ -10,6 +10,7 @@
 			"URL": "https://github.com/NeoX-Studios-NXS"
 		},
 		"ActionMenu": [
+			"---",
 			[ "File",
 				[ 0, "Load text from file" ],
 				[ 1, "Load text from string" ],
@@ -24,9 +25,15 @@
 				[ 8, "Last line" ],
 				[ 9, "Search lines" ],
 				[ 10, "Go to line" ]
+			],
+			[ "Filter",
+				[ 11, "Add filter" ],
+				[ 12, "Remove filter" ],
+				[ 13, "Clear filters" ]
 			]
 		],
 		"ConditionMenu": [
+			"---",
 			[ 0, "On Error" ],
 			[ "File",
 				[ 1, "Is Text Loaded?"],
@@ -41,6 +48,7 @@
 			[ 7, "On Search Success" ]
 		],
 		"ExpressionMenu": [
+			"---",
 			[ 0, "Error message" ],
 			[ "File",
 				[ 1, "Load text from file" ],
@@ -119,6 +127,21 @@
 				"Parameters": [
 					[ "Integer", "Line index" ]
 				]
+			},
+			{
+				"Title": "Add filter %0",
+				"Parameters": [
+					[ "String", "Filter" ]
+				]
+			},
+			{
+				"Title": "Remove filter %0",
+				"Parameters": [
+					[ "String", "Filter" ]
+				]
+			},
+			{
+				"Title": "Clear filters"
 			}
 		],
 		"Conditions": [
