@@ -1,0 +1,110 @@
+﻿{
+	"Identifier": "DKFC",
+	"Dependencies": [ "" ],
+	"UK English": {
+		"About": {
+			"Name": "DarkFunction",
+			"Author": "DrEzeanDev",
+			"Comment": "Modern recode of the 'Advanced Function Object' in DarkEdif. Supports more parameter types, calling functions with delay and Unicode.",
+			"Copyright": "Copyright \u00A9 2026 by NeoX Studios NXS",
+			"URL": "https://github.com/NeoX-Studios-NXS"
+		},
+		"ActionMenu": [
+			"---",
+			[ "Parameters",
+				[ 0, "Add integer parameter" ],
+				[ 1, "Add float parameter" ],
+				[ 2, "Add string parameter" ],
+				[ 3, "Add boolean parameter" ],
+				[ 4, "Remove parameter" ]
+			],
+			[ "Function",
+				[ 5, "Call function" ],
+				[ 6, "Call function with delay" ]
+			]
+		],
+		"ConditionMenu": [
+			"---",
+			[ 0, "On Error" ],
+			[ 1, "On Function" ]
+		],
+		"ExpressionMenu": [
+			"---",
+			[ 0, "Error message" ]
+		],
+		"Actions": [
+			{
+				"Title": "Add integer parameter %0, with value %1",
+				"Parameters": [
+					[ "String", "Parameter name" ],
+					[ "Integer", "Value" ]
+				]
+			},
+			{
+				"Title": "Add float parameter %0, with value %1",
+				"Parameters": [
+					[ "String", "Parameter name" ],
+					[ "Float", "Value" ]
+				]
+			},
+			{
+				"Title": "Add string parameter %0, with value %1",
+				"Parameters": [
+					[ "String", "Parameter name" ],
+					[ "String", "Value" ]
+				]
+			},
+			{
+				"Title":"Add boolean parameter %0, with value %1",
+				"Parameters": [
+					[ "String", "Parameter name" ],
+					[ "Integer", "Value (0 for false, 1 for true)" ]
+				]
+			},
+			{
+				"Title": "Remove parameter %0",
+				"Parameters": [
+					[ "String", "Parameter name" ]
+				]
+			},
+			{
+				"Title": "Call Function %0 with return type %1, loop %2 times, clear parameters %3",
+				"Parameters": [
+					[ "String", "Function name" ],
+					[ "Integer", "Return type (0 for void, 1 for integer, 2 for float, 3 for string and 4 for boolean)" ],
+					[ "Integer", "Loop count (1 for do not loop)" ],
+					[ "Integer", "Clear parameters? (0 for no, 1 for yes)"]
+				]
+			},
+			{
+				"Title":"Call Function %0 with return type %1, loop %2 times, clear parameters %3, delay %4",
+				"Parameters": [
+					[ "String", "Function name" ],
+					[ "Integer", "Return type (0 for void, 1 for integer, 2 for float, 3 for string and 4 for boolean)" ],
+					[ "Integer", "Loop count (1 for do not loop)" ],
+					[ "Integer", "Clear parameters? (0 for no, 1 for yes)"],
+					[ "Integer", "Delay time (Frames)" ]
+				]
+			}
+		],
+		"Conditions": [
+			{
+				"Title": "%o : On Error",
+				"Triggered": true
+			},
+			{
+				"Title": "%o : On Function, Name %0",
+				"Triggered": true,
+				"Parameters": [
+					[ "String", "Function name" ]
+				]
+			}
+		],
+		"Expressions": [
+			{
+				"Title": "ErrorMessage$(",
+				"Returns": "String"
+			}
+		]
+	}
+}

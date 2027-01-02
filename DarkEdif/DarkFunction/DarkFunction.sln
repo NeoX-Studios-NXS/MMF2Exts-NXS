@@ -1,0 +1,117 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 18
+VisualStudioVersion = 18.13.12514.329 stable
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "DarkFunction.Android", "DarkFunction.Android.vcxproj", "{773D6038-FC8F-4FD9-A3DA-9117052B705C}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "DarkFunction.iOS", "DarkFunction.iOS.vcxproj", "{EA05824D-D8FB-4D39-B421-F6C855858F77}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "DarkFunction.Mac", "DarkFunction.Mac.vcxproj", "{E93BBD80-DB9D-41D5-8C1A-44E1C5F6EEA7}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "DarkFunction.Shared", "DarkFunction.Shared.vcxitems", "{8133B34D-F2A9-4F88-B609-948598D59510}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "DarkFunction.Windows", "DarkFunction.Windows.vcxproj", "{D0DDB51E-26CE-4AAB-A1BE-51C108E560EA}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug Unicode|ARM = Debug Unicode|ARM
+		Debug Unicode|ARM64 = Debug Unicode|ARM64
+		Debug Unicode|x64 = Debug Unicode|x64
+		Debug Unicode|x86 = Debug Unicode|x86
+		Edittime Unicode|ARM = Edittime Unicode|ARM
+		Edittime Unicode|ARM64 = Edittime Unicode|ARM64
+		Edittime Unicode|x64 = Edittime Unicode|x64
+		Edittime Unicode|x86 = Edittime Unicode|x86
+		Runtime Unicode|ARM = Runtime Unicode|ARM
+		Runtime Unicode|ARM64 = Runtime Unicode|ARM64
+		Runtime Unicode|x64 = Runtime Unicode|x64
+		Runtime Unicode|x86 = Runtime Unicode|x86
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{773D6038-FC8F-4FD9-A3DA-9117052B705C}.Debug Unicode|ARM.ActiveCfg = Debug|ARM
+		{773D6038-FC8F-4FD9-A3DA-9117052B705C}.Debug Unicode|ARM.Build.0 = Debug|ARM
+		{773D6038-FC8F-4FD9-A3DA-9117052B705C}.Debug Unicode|ARM64.ActiveCfg = Debug|ARM64
+		{773D6038-FC8F-4FD9-A3DA-9117052B705C}.Debug Unicode|ARM64.Build.0 = Debug|ARM64
+		{773D6038-FC8F-4FD9-A3DA-9117052B705C}.Debug Unicode|x64.ActiveCfg = Debug|x64
+		{773D6038-FC8F-4FD9-A3DA-9117052B705C}.Debug Unicode|x64.Build.0 = Debug|x64
+		{773D6038-FC8F-4FD9-A3DA-9117052B705C}.Debug Unicode|x86.ActiveCfg = Debug|x86
+		{773D6038-FC8F-4FD9-A3DA-9117052B705C}.Debug Unicode|x86.Build.0 = Debug|x86
+		{773D6038-FC8F-4FD9-A3DA-9117052B705C}.Edittime Unicode|ARM.ActiveCfg = Runtime|ARM
+		{773D6038-FC8F-4FD9-A3DA-9117052B705C}.Edittime Unicode|ARM64.ActiveCfg = Runtime|ARM64
+		{773D6038-FC8F-4FD9-A3DA-9117052B705C}.Edittime Unicode|x64.ActiveCfg = Runtime|x64
+		{773D6038-FC8F-4FD9-A3DA-9117052B705C}.Edittime Unicode|x86.ActiveCfg = Runtime|x86
+		{773D6038-FC8F-4FD9-A3DA-9117052B705C}.Runtime Unicode|ARM.ActiveCfg = Runtime|ARM
+		{773D6038-FC8F-4FD9-A3DA-9117052B705C}.Runtime Unicode|ARM.Build.0 = Runtime|ARM
+		{773D6038-FC8F-4FD9-A3DA-9117052B705C}.Runtime Unicode|ARM64.ActiveCfg = Runtime|ARM64
+		{773D6038-FC8F-4FD9-A3DA-9117052B705C}.Runtime Unicode|ARM64.Build.0 = Runtime|ARM64
+		{773D6038-FC8F-4FD9-A3DA-9117052B705C}.Runtime Unicode|x64.ActiveCfg = Runtime|x64
+		{773D6038-FC8F-4FD9-A3DA-9117052B705C}.Runtime Unicode|x64.Build.0 = Runtime|x64
+		{773D6038-FC8F-4FD9-A3DA-9117052B705C}.Runtime Unicode|x86.ActiveCfg = Runtime|x86
+		{773D6038-FC8F-4FD9-A3DA-9117052B705C}.Runtime Unicode|x86.Build.0 = Runtime|x86
+		{EA05824D-D8FB-4D39-B421-F6C855858F77}.Debug Unicode|ARM.ActiveCfg = Debug|ARM
+		{EA05824D-D8FB-4D39-B421-F6C855858F77}.Debug Unicode|ARM.Build.0 = Debug|ARM
+		{EA05824D-D8FB-4D39-B421-F6C855858F77}.Debug Unicode|ARM64.ActiveCfg = Debug|ARM64
+		{EA05824D-D8FB-4D39-B421-F6C855858F77}.Debug Unicode|ARM64.Build.0 = Debug|ARM64
+		{EA05824D-D8FB-4D39-B421-F6C855858F77}.Debug Unicode|x64.ActiveCfg = Debug|x64
+		{EA05824D-D8FB-4D39-B421-F6C855858F77}.Debug Unicode|x64.Build.0 = Debug|x64
+		{EA05824D-D8FB-4D39-B421-F6C855858F77}.Debug Unicode|x86.ActiveCfg = Debug|x86
+		{EA05824D-D8FB-4D39-B421-F6C855858F77}.Debug Unicode|x86.Build.0 = Debug|x86
+		{EA05824D-D8FB-4D39-B421-F6C855858F77}.Edittime Unicode|ARM.ActiveCfg = Runtime|ARM
+		{EA05824D-D8FB-4D39-B421-F6C855858F77}.Edittime Unicode|ARM64.ActiveCfg = Runtime|ARM64
+		{EA05824D-D8FB-4D39-B421-F6C855858F77}.Edittime Unicode|x64.ActiveCfg = Runtime|x64
+		{EA05824D-D8FB-4D39-B421-F6C855858F77}.Edittime Unicode|x86.ActiveCfg = Runtime|x86
+		{EA05824D-D8FB-4D39-B421-F6C855858F77}.Runtime Unicode|ARM.ActiveCfg = Runtime|ARM
+		{EA05824D-D8FB-4D39-B421-F6C855858F77}.Runtime Unicode|ARM.Build.0 = Runtime|ARM
+		{EA05824D-D8FB-4D39-B421-F6C855858F77}.Runtime Unicode|ARM64.ActiveCfg = Runtime|ARM64
+		{EA05824D-D8FB-4D39-B421-F6C855858F77}.Runtime Unicode|ARM64.Build.0 = Runtime|ARM64
+		{EA05824D-D8FB-4D39-B421-F6C855858F77}.Runtime Unicode|x64.ActiveCfg = Runtime|x64
+		{EA05824D-D8FB-4D39-B421-F6C855858F77}.Runtime Unicode|x64.Build.0 = Runtime|x64
+		{EA05824D-D8FB-4D39-B421-F6C855858F77}.Runtime Unicode|x86.ActiveCfg = Runtime|x86
+		{EA05824D-D8FB-4D39-B421-F6C855858F77}.Runtime Unicode|x86.Build.0 = Runtime|x86
+		{E93BBD80-DB9D-41D5-8C1A-44E1C5F6EEA7}.Debug Unicode|ARM.ActiveCfg = Debug|ARM64
+		{E93BBD80-DB9D-41D5-8C1A-44E1C5F6EEA7}.Debug Unicode|ARM64.ActiveCfg = Debug|ARM64
+		{E93BBD80-DB9D-41D5-8C1A-44E1C5F6EEA7}.Debug Unicode|ARM64.Build.0 = Debug|ARM64
+		{E93BBD80-DB9D-41D5-8C1A-44E1C5F6EEA7}.Debug Unicode|x64.ActiveCfg = Debug|x64
+		{E93BBD80-DB9D-41D5-8C1A-44E1C5F6EEA7}.Debug Unicode|x64.Build.0 = Debug|x64
+		{E93BBD80-DB9D-41D5-8C1A-44E1C5F6EEA7}.Debug Unicode|x86.ActiveCfg = Debug|ARM64
+		{E93BBD80-DB9D-41D5-8C1A-44E1C5F6EEA7}.Edittime Unicode|ARM.ActiveCfg = Runtime|ARM64
+		{E93BBD80-DB9D-41D5-8C1A-44E1C5F6EEA7}.Edittime Unicode|ARM64.ActiveCfg = Runtime|ARM64
+		{E93BBD80-DB9D-41D5-8C1A-44E1C5F6EEA7}.Edittime Unicode|x64.ActiveCfg = Runtime|x64
+		{E93BBD80-DB9D-41D5-8C1A-44E1C5F6EEA7}.Edittime Unicode|x86.ActiveCfg = Runtime|ARM64
+		{E93BBD80-DB9D-41D5-8C1A-44E1C5F6EEA7}.Runtime Unicode|ARM.ActiveCfg = Runtime|ARM64
+		{E93BBD80-DB9D-41D5-8C1A-44E1C5F6EEA7}.Runtime Unicode|ARM64.ActiveCfg = Runtime|ARM64
+		{E93BBD80-DB9D-41D5-8C1A-44E1C5F6EEA7}.Runtime Unicode|ARM64.Build.0 = Runtime|ARM64
+		{E93BBD80-DB9D-41D5-8C1A-44E1C5F6EEA7}.Runtime Unicode|x64.ActiveCfg = Runtime|x64
+		{E93BBD80-DB9D-41D5-8C1A-44E1C5F6EEA7}.Runtime Unicode|x64.Build.0 = Runtime|x64
+		{E93BBD80-DB9D-41D5-8C1A-44E1C5F6EEA7}.Runtime Unicode|x86.ActiveCfg = Runtime|ARM64
+		{D0DDB51E-26CE-4AAB-A1BE-51C108E560EA}.Debug Unicode|ARM.ActiveCfg = Debug Unicode|Win32
+		{D0DDB51E-26CE-4AAB-A1BE-51C108E560EA}.Debug Unicode|ARM64.ActiveCfg = Debug Unicode|Win32
+		{D0DDB51E-26CE-4AAB-A1BE-51C108E560EA}.Debug Unicode|x64.ActiveCfg = Debug Unicode|Win32
+		{D0DDB51E-26CE-4AAB-A1BE-51C108E560EA}.Debug Unicode|x86.ActiveCfg = Debug Unicode|Win32
+		{D0DDB51E-26CE-4AAB-A1BE-51C108E560EA}.Debug Unicode|x86.Build.0 = Debug Unicode|Win32
+		{D0DDB51E-26CE-4AAB-A1BE-51C108E560EA}.Edittime Unicode|ARM.ActiveCfg = Edittime Unicode|Win32
+		{D0DDB51E-26CE-4AAB-A1BE-51C108E560EA}.Edittime Unicode|ARM64.ActiveCfg = Edittime Unicode|Win32
+		{D0DDB51E-26CE-4AAB-A1BE-51C108E560EA}.Edittime Unicode|x64.ActiveCfg = Edittime Unicode|Win32
+		{D0DDB51E-26CE-4AAB-A1BE-51C108E560EA}.Edittime Unicode|x86.ActiveCfg = Edittime Unicode|Win32
+		{D0DDB51E-26CE-4AAB-A1BE-51C108E560EA}.Edittime Unicode|x86.Build.0 = Edittime Unicode|Win32
+		{D0DDB51E-26CE-4AAB-A1BE-51C108E560EA}.Runtime Unicode|ARM.ActiveCfg = Runtime Unicode|Win32
+		{D0DDB51E-26CE-4AAB-A1BE-51C108E560EA}.Runtime Unicode|ARM64.ActiveCfg = Runtime Unicode|Win32
+		{D0DDB51E-26CE-4AAB-A1BE-51C108E560EA}.Runtime Unicode|x64.ActiveCfg = Runtime Unicode|Win32
+		{D0DDB51E-26CE-4AAB-A1BE-51C108E560EA}.Runtime Unicode|x86.ActiveCfg = Runtime Unicode|Win32
+		{D0DDB51E-26CE-4AAB-A1BE-51C108E560EA}.Runtime Unicode|x86.Build.0 = Runtime Unicode|Win32
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {A30D80C9-7F7C-4C05-B6BC-2F4A160071BE}
+	EndGlobalSection
+	GlobalSection(SharedMSBuildProjectFiles) = preSolution
+		DarkFunction.Shared.vcxitems*{773d6038-fc8f-4fd9-a3da-9117052b705c}*SharedItemImports = 4
+		DarkFunction.Shared.vcxitems*{8133b34d-f2a9-4f88-b609-948598d59510}*SharedItemImports = 9
+		DarkFunction.Shared.vcxitems*{d0ddb51e-26ce-4aab-a1be-51c108e560ea}*SharedItemImports = 4
+		DarkFunction.Shared.vcxitems*{8133b34d-f2a9-4f88-b609-948598d59510}*SharedItemsImports = 9
+		DarkFunction.Shared.vcxitems*{d0ddb51e-26ce-4aab-a1be-51c108e560ea}*SharedItemsImports = 4
+	EndGlobalSection
+EndGlobal

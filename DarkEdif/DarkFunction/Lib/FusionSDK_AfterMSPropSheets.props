@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+	<PropertyGroup>
+		<!-- If displayed in VS -->
+		<_PropertySheetDisplayName>Fusion SDK Properties - Post-MS Override</_PropertySheetDisplayName>
+	</PropertyGroup>
+	<!-- While TargetExt is set to .mfx/.mox, Microsoft's default property sheets override it
+		 back to .dll, which we don't want.
+		 If that happens, only a target warning is generated, it's not a show-stopper,
+		 but for the sake of cleanliness.
+		 So we use this extra sheet to force back to .mfx/.mox. -->
+	<PropertyGroup Label="Configuration" Condition="'$(Platform)'=='Win32' AND $(RunCodeAnalysis)!='true'">
+		<TargetExt Condition="!$(Configuration.Contains('Vitalize'))">.mfx</TargetExt>
+		<TargetExt Condition="$(Configuration.Contains('Vitalize'))">.mox</TargetExt>
+	</PropertyGroup>
+
+	<!-- Reset by VS 2019 to '' under some circumstances, by Microsoft.Cpp.Redirect.15.props;
+		 Although it's still set correctly in the build, project properties won't display it properly. -->
+	<PropertyGroup Label="Configuration" Condition="'$(CharacterSet)'==''">
+		<CharacterSet>NotSet</CharacterSet>
+	</PropertyGroup>
+	<!-- Reset by VS 2019 to 'v100' under some circumstances. Although it's still set correctly in the build,
+		 project properties won't display it. -->
+	<PropertyGroup Label="Configuration" Condition="$(WindowsXPCompatibility)==1 AND $(PlatformToolset)=='v100'">
+		<PlatformToolset>$(FusionSDKPlatformToolset)</PlatformToolset>
+	</PropertyGroup>
+
+	<!-- These Windows debugger properties are unconditionally reset for the most part, so we set them later here. -->
+
+	<!-- Debug in local Windows, using C/C++ native debugger -->
+	<PropertyGroup Condition="'$(DbgBuild)|$(_TargetPlat)|$(Platform)'=='1|Windows|Win32'">
+		<DebuggerFlavor Condition="'$(DebuggerFlavor)'==''">WindowsLocalDebugger</DebuggerFlavor>
+		<LocalDebuggerDebuggerType Condition="'$(LocalDebuggerDebuggerType)'=='' OR '$(LocalDebuggerDebuggerType)'=='Auto'">NativeOnly</LocalDebuggerDebuggerType>
+	</PropertyGroup>
+	<!-- If set to Editor, set the debugger to use mmf2[u].exe.
+		 When using Steam Fusion, the Steam DRM may auto-detach the debugger when a crash happens. -->
+	<PropertyGroup Condition="'$(DebugFusionDir)'!='' AND '$(LocalDebuggerCommand)'=='' AND $(FusionDebugFlags.Contains('Editor')) AND !$(FusionDebugFlags.Contains('RunApp'))">
+		<!-- Use Fusion root as the working directory for running edrt[ex].exe or mmf2[u].exe -->
+		<LocalDebuggerWorkingDirectory Condition="'$(LocalDebuggerWorkingDirectory)'=''">$(DebugFusionDir)</LocalDebuggerWorkingDirectory>
+		<LocalDebuggerCommand Condition="'$(LocalDebuggerCommand)==''">$(DebugFusionDir)\$(DebugFusionExe)</LocalDebuggerCommand>
+		<!-- Attach to existing mmf2(u).exe if possible. Note this prevents EditAndContinue from working. -->
+		<LocalDebuggerAttach Condition="'$(LocalDebuggerAttach)==''">true</LocalDebuggerAttach>
+	</PropertyGroup>
+	<!-- If set to Run App, set the debugger to use edrt[ex].exe; use Unicode one if Unicode,
+		 and switch to the HWA one if MMF2 non-Unicode and HWABuild is 1 (default) -->
+	<PropertyGroup Condition="'$(DebugFusionDir)'!='' AND '$(LocalDebuggerCommand)'=='' AND $(FusionDebugFlags.Contains('RunApp'))">
+		<!-- Use Fusion root as the working directory for running edrt[ex].exe or mmf2[u].exe -->
+		<LocalDebuggerWorkingDirectory Condition="'$(LocalDebuggerWorkingDirectory)'==''">$(DebugFusionDir)</LocalDebuggerWorkingDirectory>
+		<LocalDebuggerCommand Condition="'$(LocalDebuggerCommand)'==''">$(DebugFusionDir)\Data\Runtime$(UnicodeOrBlank)\edrt.exe</LocalDebuggerCommand>
+		<LocalDebuggerCommand Condition="'$(LocalDebuggerCommand)'=='' AND $(UniBuild)==0 AND $(HwaBuild)==1">$(DebugFusionDir)\Data\Runtime\Hwa\edrt.exe</LocalDebuggerCommand>
+		<!-- Default to using a temp dir within our Temp folder -->
+		<DebugAppDir Condition="'$(DebugAppDir)'==''">$(_FusionSDKTempDir)\TestApp</DebugAppDir>
+		<LocalDebuggerCommandArguments Condition="'$(LocalDebuggerCommandArguments)'==''">/f&quot;$(DebugAppDir)\App0.ccn&quot;</LocalDebuggerCommandArguments>
+	</PropertyGroup>
+
+	<!-- Write the debug MFX into Extensions(\Unicode) in Fusion. -->
+	<ItemDefinitionGroup>
+		<Link>
+			<OutputFile Condition="'$(DebugFusionDir)'!='' AND ($(FusionDebugFlags.Contains('RunApp')) OR $(FusionDebugFlags.Contains('Editor')))">$(DebugFusionDir)\Extensions$(UnicodeOrBlank)\$(TargetName)$(TargetExt)</OutputFile>
+			<OutputFile Condition="'$(DebugAppDir)'!='' AND $(FusionDebugFlags.Contains('RunApp'))==0 AND $(FusionDebugFlags.Contains('Editor'))==0">$(DebugAppDir)\$(TargetName)$(TargetExt)</OutputFile>
+		</Link>
+	</ItemDefinitionGroup>
+
+	<!-- This only runs for the first Mac run; otherwise the Import of this file doesn't happen in vcxproj.
+		 Even though Android and Windows also import this file, they can't fulfil the GenerateXCodeProj dependency. -->
+	<Target Name="ClCompile"
+        Condition="$(MacBuild)==1 AND '@(ClCompile)' != ''"
+        DependsOnTargets="GenerateXCodeProj">
+		<Message Text="Successfully overrode ClCompile." Importance="Normal" />
+
+		<!-- The ClCompile task will fail on Mac x86_64, because it ignores the Mac sdk type we specify and builds with iphonesimulator SDK,
+			 even if the pbxproj is set to macosx internally; and that will fail because AppKit and MMF2Lib are Mac SDK only, not iOS.
+			 However, ClCompile is responsible for copying all the files to Mac for compilation, so we still need to run it,
+			 before we call Xcode, and just ignore its errors.
+			 Note ARM64 Mac builds fine, strangely enough. There's probably some internal setting in vcremote, but I can't find any
+			 documentation or props/target files using it. The VS MacSDK property appears to be a defunct path.
+
+			 There is a MSBuild task, but we're not using it; I think it may be due to project confusing itself doing the same build
+			 config two times simultaneously, but maybe that's an assumption.
+			 Swap out -noConLog for -v:d for extra verbosity. -->
+		<Message Text="Running background update of Mac project files..." Importance="High" />
+		<Message Text="&quot;$(MSBuildBinPath)\msbuild.exe&quot; &quot;$(MSBuildProjectFullPath)&quot; -nologo -noConLog -t:ClCompile -p:Configuration=$(Configuration);Platform=$(Platform);IsSecondRun=1;SolutionDir=&quot;$(SolutionDir)\&quot;" Importance="Normal" />
+		<Exec Command="&quot;$(MSBuildBinPath)\msbuild.exe&quot; &quot;$(MSBuildProjectFullPath)&quot; -noLogo -noConLog -t:ClCompile -p:Configuration=$(Configuration);Platform=$(Platform);IsSecondRun=1;SolutionDir=&quot;$(SolutionDir)\&quot;"
+			ContinueOnError="true" IgnoreExitCode="true" />
+
+		<Message Text="Background update of Mac project done. Running Mac build." Importance="Normal" />
+
+		<!-- After that, we use PLink to run the xcodebuild ourselves. -->
+		<PropertyGroup>
+			<!-- PLink run path. -->
+			<DarkEdif_PLinkPath>(Specify In FusionSDKConfig.ini)</DarkEdif_PLinkPath>
+			<!-- PLink running arguments. See comments in FusionSDKConfig.ini. -->
+			<DarkEdif_PLinkArgs>(Specify in FusionSDKConfig.ini) {0} {1}</DarkEdif_PLinkArgs>
+			<!-- Remote output folder to read from with PSCP. Should point to the DarkEdif Temp folder! -->
+			<DarkEdif_RemoteOutputFolder>(Specify in FusionSDKConfig.ini)</DarkEdif_RemoteOutputFolder>
+
+			<!-- putty.exe local filepath, used by iPhone remote build. Part of the PLink downloads. -->
+			<_DarkEdif_PLinkPathRegex><![CDATA[(?im)^PLinkPath\s*=\s*(.*)\s*$]]></_DarkEdif_PLinkPathRegex>
+			<DarkEdif_PLinkPath Condition="$([System.Text.RegularExpressions.Regex]::Match($(_FusionSDKConfig), $(_DarkEdif_PLinkPathRegex)).Success)"
+				>$([System.Text.RegularExpressions.Regex]::Match($(_FusionSDKConfig), $(_DarkEdif_PLinkPathRegex)).Result('$1'))</DarkEdif_PLinkPath>
+
+			<!-- iPhone remote build PLink access parameters. -->
+			<_DarkEdif_PLinkArgsRegex><![CDATA[(?im)^PLinkArgs\s*=\s*(.*)\s*$]]></_DarkEdif_PLinkArgsRegex>
+			<DarkEdif_PLinkArgs Condition="$([System.Text.RegularExpressions.Regex]::Match($(_FusionSDKConfig), $(_DarkEdif_PLinkArgsRegex)).Success)"
+				>$([System.Text.RegularExpressions.Regex]::Match($(_FusionSDKConfig), $(_DarkEdif_PLinkArgsRegex)).Result('$1').Replace('"','%27'))</DarkEdif_PLinkArgs>
+
+			<!-- iPhone remote build output folder. -->
+			<_DarkEdif_RemoteOutputFolderRegex><![CDATA[(?im)^iOSOrMacRemoteOutputFolder\s*=\s*(.*)\s*$]]></_DarkEdif_RemoteOutputFolderRegex>
+			<DarkEdif_RemoteOutputFolder Condition="$([System.Text.RegularExpressions.Regex]::Match($(_FusionSDKConfig), $(_DarkEdif_RemoteOutputFolderRegex)).Success)"
+				>$([System.Text.RegularExpressions.Regex]::Match($(_FusionSDKConfig), $(_DarkEdif_RemoteOutputFolderRegex)).Result('$1'))</DarkEdif_RemoteOutputFolder>
+
+			<!-- Pre-create the temp folder, then run the build -->
+			<XCodeBuildScript>mkdir -p $(DarkEdif_RemoteOutputFolder.Replace(' ', '\ '))/$(ExtName.Replace(' ', '\ '))/Mac/$(Configuration)/$(TargetArch) ^&amp;^&amp;</XCodeBuildScript>
+			<XCodeBuildScript>$(XCodeBuildScript) cd $(DarkEdif_RemoteOutputFolder.Replace(' ', '\ '))/$(ExtName.Replace(' ', '\ '))/Mac/$(Configuration)/$(TargetArch) ^&amp;^&amp;</XCodeBuildScript>
+			<XCodeBuildScript>$(XCodeBuildScript) xcodebuild build -configuration $(Configuration) -sdk macosx$(AppleSDKDeployVersion)</XCodeBuildScript>
+			<XCodeBuildScript>$(XCodeBuildScript) -arch $(TargetArch) -project "$(ExtName.Replace(' ', '\ ')).Mac.xcodeproj" </XCodeBuildScript>
+			<XCodeBuildScript>$(XCodeBuildScript) "CONFIGURATION_BUILD_DIR=$(DarkEdif_RemoteOutputFolder.Replace(' ', '\ '))/$(ExtName.Replace(' ', '\ '))/Mac/$(Configuration)/$(TargetArch)/"</XCodeBuildScript>
+			<XCodeBuildScript>$(XCodeBuildScript) "CONFIGURATION_TEMP_DIR=$(DarkEdif_RemoteOutputFolder.Replace(' ', '\ '))/$(ExtName.Replace(' ', '\ '))/Mac/$(Configuration)/$(TargetArch)/tmp/$(Configuration)/$(TargetArch)"</XCodeBuildScript>
+		</PropertyGroup>
+		<Message Text="Running XCodeBuild for Mac $(ProjectName), $(Configuration) build, $(TargetArch) arch..." Importance="High" />
+		<Exec Command="&quot;$(DarkEdif_PLinkPath)&quot; $(DarkEdif_PLinkArgs.Replace(&quot;'&quot;, '&quot;')) $(XCodeBuildScript)" />
+	</Target>
+</Project>
