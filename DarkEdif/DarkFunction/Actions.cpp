@@ -42,10 +42,30 @@ void Extension::CallFunctionDelay(const TCHAR* name, int returnType, int loopCou
 	if (clearParams < 0 || clearParams > 1 || returnType < 0 || loopCount < 1 || delay < 0)
 	{
 		df.lastError = _T("One or more parameters have invalid values");
-		Runtime.GenerateEvent(0); // OnError()
+		Runtime.GenerateEvent(0);
 		return;
 	}
 
 	df.DelayCall(name, static_cast<size_t>(returnType), static_cast<size_t>(loopCount), clearParams == 1, static_cast<size_t>(delay));
 	Runtime.Rehandle();
+}
+
+void Extension::ReturnInteger(int value)
+{
+	df.ReturnInteger(value);
+}
+
+void Extension::ReturnFloat(double value)
+{
+	df.ReturnFloat(value);
+}
+
+void Extension::ReturnString(const TCHAR* value)
+{
+	df.ReturnString(value);
+}
+
+void Extension::ReturnBoolean(int value)
+{
+	df.ReturnBoolean(value);
 }

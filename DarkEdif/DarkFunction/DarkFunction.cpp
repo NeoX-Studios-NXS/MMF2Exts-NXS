@@ -153,3 +153,90 @@ bool DarkFunction::ProcessPending()
 
 	return !pending.empty();
 }
+
+// Sets the current function's integer return value if it has one
+void DarkFunction::ReturnInteger(int value)
+{
+	if (funcs.empty())
+	{
+		lastError = _T("Context is invalid for returning a value");
+		fireEvent(0);
+		return;
+	}
+
+	if (funcs.top().rType != 1)
+	{
+		lastError = _T("Return type is invalid for the current function");
+		fireEvent(0);
+		return;
+	}
+
+	funcs.top().intReturn = value;
+}
+
+// Sets the current function's float return value if it has one
+void DarkFunction::ReturnFloat(double value)
+{
+	if (funcs.empty())
+	{
+		lastError = _T("Context is invalid for returning a value");
+		fireEvent(0);
+		return;
+	}
+
+	if (funcs.top().rType != 2)
+	{
+		lastError = _T("Return type is invalid for the current function");
+		fireEvent(0);
+		return;
+	}
+
+	funcs.top().floatReturn = value;
+}
+
+// Sets the current function's string return value if it has one
+void DarkFunction::ReturnString(const std::tstring value)
+{
+	if (funcs.empty())
+	{
+		lastError = _T("Context is invalid for returning a value");
+		fireEvent(0);
+		return;
+	}
+
+	if (funcs.top().rType != 3)
+	{
+		lastError = _T("Return type is invalid for the current function");
+		fireEvent(0);
+		return;
+	}
+
+	funcs.top().stringReturn = value;
+}
+
+// Sets the current function's boolean return value if it has one
+void DarkFunction::ReturnBoolean(int value)
+{
+	if (funcs.empty())
+	{
+		lastError = _T("Context is invalid for returning a value");
+		fireEvent(0);
+		return;
+	}
+
+	if (funcs.top().rType != 4)
+	{
+		lastError = _T("Return type is invalid for the current function");
+		fireEvent(0);
+		return;
+	}
+
+	if (value < 0 || value > 1)
+	{
+		lastError = _T("One or more parameters have invalid values");
+		fireEvent(0);
+		return;
+	}
+
+	funcs.top().boolReturn = value;
+}

@@ -57,4 +57,8 @@ public:
 	void CallFunction(const std::tstring& name, size_t returnType, size_t loopCount, bool clear);
 	void DelayCall(const std::tstring& name, size_t returnType, size_t loopCount, bool clear, size_t delayFrames);
 	bool ProcessPending();
+	void ReturnInteger(int value);
+	void ReturnFloat(double value);
+	void ReturnString(const std::tstring value);
+	void ReturnBoolean(int value);
 };

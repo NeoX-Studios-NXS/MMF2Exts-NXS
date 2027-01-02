@@ -70,6 +70,10 @@ public:
 	void RemoveParameter(const TCHAR* name);
 	void CallFunction(const TCHAR* name, int returnType, int loopCount, int clearParams);
 	void CallFunctionDelay(const TCHAR* name, int returnType, int loopCount, int clearParams, int delay);
+	void ReturnInteger(int value);
+	void ReturnFloat(double value);
+	void ReturnString(const TCHAR* value);
+	void ReturnBoolean(int value);
 
 	// Conditions
 	bool OnError();
@@ -77,6 +81,16 @@ public:
 
 	// Expressions
 	const TCHAR* ErrorMessage();
+	int IntParam(const TCHAR* name);
+	double FloatParam(const TCHAR* name);
+	const TCHAR* StringParam(const TCHAR* name);
+	int BoolParam(const TCHAR* name);
+	int AddIntParamExp(const TCHAR* name, int value);
+	double AddFloatParamExp(const TCHAR* name, double value);
+	const TCHAR* AddStringParamExp(const TCHAR* name, const TCHAR* value);
+	int AddBoolParamExp(const TCHAR* name, int value);
+	int NumParams();
+	int NumParamsType(int type);
 
 	// Runs every tick of Fusion's runtime, can be toggled off and back on
 	REFLAG Handle();

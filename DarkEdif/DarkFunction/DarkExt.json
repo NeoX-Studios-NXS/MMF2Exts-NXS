@@ -21,6 +21,12 @@
 			[ "Function",
 				[ 5, "Call function" ],
 				[ 6, "Call function with delay" ]
+			],
+			[ "Returns",
+				[ 7, "Return integer" ],
+				[ 8, "Return float" ],
+				[ 9, "Return string" ],
+				[ 10, "Return boolean" ]
 			]
 		],
 		"ConditionMenu": [
@@ -30,7 +36,19 @@
 		],
 		"ExpressionMenu": [
 			"---",
-			[ 0, "Error message" ]
+			[ 0, "Error message" ],
+			[ "Parameters",
+				[ 1, "Integer parameter" ],
+				[ 2, "Float parameter" ],
+				[ 3, "String parameter" ],
+				[ 4, "Boolean parameter" ],
+				[ 5, "Set integer parameter" ],
+				[ 6, "Set float parameter" ],
+				[ 7, "Set string parameter" ],
+				[ 8, "Set boolean parameter" ],
+				[ 9, "Number of parameters" ],
+				[ 10, "Number of parameters by type" ]
+			]
 		],
 		"Actions": [
 			{
@@ -77,13 +95,37 @@
 				]
 			},
 			{
-				"Title":"Call Function %0 with return type %1, loop %2 times, clear parameters %3, delay %4",
+				"Title": "Call Function %0 with return type %1, loop %2 times, clear parameters %3, delay %4",
 				"Parameters": [
 					[ "String", "Function name" ],
 					[ "Integer", "Return type (0 for void, 1 for integer, 2 for float, 3 for string and 4 for boolean)" ],
 					[ "Integer", "Loop count (1 for do not loop)" ],
 					[ "Integer", "Clear parameters? (0 for no, 1 for yes)"],
 					[ "Integer", "Delay time (Frames)" ]
+				]
+			},
+			{
+				"Title": "Return integer %0",
+				"Parameters": [
+					[ "Integer", "Value" ]
+				]
+			},
+			{
+				"Title": "Return float %0",
+				"Parameters": [
+					[ "Float", "Value" ]
+				]
+			},
+			{
+				"Title": "Return string %0",
+				"Parameters": [
+					[ "String", "Value" ]
+				]
+			},
+			{
+				"Title":"Return boolean %0",
+				"Parameters": [
+					[ "Integer", "Value (0 for false, 1 for true)" ]
 				]
 			}
 		],
@@ -93,7 +135,7 @@
 				"Triggered": true
 			},
 			{
-				"Title": "%o : On Function, Name %0",
+				"Title": "%o : On Function %0",
 				"Triggered": true,
 				"Parameters": [
 					[ "String", "Function name" ]
@@ -104,6 +146,77 @@
 			{
 				"Title": "ErrorMessage$(",
 				"Returns": "String"
+			},
+			{
+				"Title": "IntParam(",
+				"Returns": "Integer",
+				"Parameters": [
+					[ "String", "Parameter name" ]
+				]
+			},
+			{
+				"Title": "FloatParam(",
+				"Returns": "Float",
+				"Parameters": [
+					[ "String", "Parameter name" ]
+				]
+			},
+			{
+				"Title": "StringParam$(",
+				"Returns": "String",
+				"Parameters": [
+					[ "String", "Parameter name" ]
+				]
+			},
+			{
+				"Title": "BoolParam(",
+				"Returns": "Integer",
+				"Parameters": [
+					[ "String", "Parameter name" ]
+				]
+			},
+			{
+				"Title": "SetIntParam(",
+				"Returns": "Integer",
+				"Parameters": [
+					[ "String", "Parameter name" ],
+					[ "Integer", "Value" ]
+				]
+			},
+			{
+				"Title": "SetFloatParam(",
+				"Returns": "Float",
+				"Parameters": [
+					[ "String", "Parameter name" ],
+					[ "Float", "Value" ]
+				]
+			},
+			{
+				"Title": "SetStringParam$(",
+				"Returns": "String",
+				"Parameters": [
+					[ "String", "Parameter name" ],
+					[ "String", "Value" ]
+				]
+			},
+			{
+				"Title": "SetBoolParam(",
+				"Returns": "Integer",
+				"Parameters": [
+					[ "String", "Parameter name" ],
+					[ "Integer", "Value (0 for false, 1 for true)" ]
+				]
+			},
+			{
+				"Title": "NumParams(",
+				"Returns": "Integer"
+			},
+			{
+				"Title": "NumParamsType(",
+				"Returns": "Integer",
+				"Parameters": [
+					[ "Integer", "Type (1 for integer, 2 for float, 3 for string and 4 for boolean)" ]
+				]
 			}
 		]
 	}

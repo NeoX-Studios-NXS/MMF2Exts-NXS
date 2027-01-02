@@ -35,11 +35,25 @@ Extension::Extension(const EDITDATA* const edPtr, void* const objCExtPtr, const 
 	LinkAction(4, RemoveParameter);
 	LinkAction(5, CallFunction);
 	LinkAction(6, CallFunctionDelay);
+	LinkAction(7, ReturnInteger);
+	LinkAction(8, ReturnFloat);
+	LinkAction(9, ReturnString);
+	LinkAction(10, ReturnBoolean);
 
 	LinkCondition(0, OnError);
 	LinkCondition(1, OnFunction);
 
 	LinkExpression(0, ErrorMessage);
+	LinkExpression(1, IntParam);
+	LinkExpression(2, FloatParam);
+	LinkExpression(3, StringParam);
+	LinkExpression(4, BoolParam);
+	LinkExpression(5, AddIntParamExp);
+	LinkExpression(6, AddFloatParamExp);
+	LinkExpression(7, AddStringParamExp);
+	LinkExpression(8, AddBoolParamExp);
+	LinkExpression(9, NumParams);
+	LinkExpression(10, NumParamsType);
 
 	/*
 		This is where you'd do anything you'd do in CreateRunObject in the original SDK
